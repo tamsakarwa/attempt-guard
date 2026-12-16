@@ -5,6 +5,7 @@
     python -m agent_eval.run one_call    one Claude call per case that gets all the data at once (is the loop worth it?)
     python -m agent_eval.run agent       the real agent
     python -m agent_eval.run repeat      the agent again on every fourth reply: is it stable?
+    python -m agent_eval.run hard        round 2: all three on the 16 hard replies in hard.py
     python -m agent_eval.run report      counts everything, against the pass mark
 
 Answers are appended to results.jsonl as they come. A stopped run continues where it stopped; nothing is asked twice.
@@ -28,6 +29,7 @@ from guard.rail import BANKS
 from guard.sim import DAY0
 
 from .cases import FIRST, REPLIES
+from .hard import HARD, TEXTS as HARD_TEXTS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, TEXTS = os.path.join(HERE, 'results.jsonl'), os.path.join(HERE, 'replies.json')
@@ -119,12 +121,12 @@ def rows():
         return [json.loads(x) for x in f if x.strip()]
 
 
-def run(arm):
-    texts = json.load(open(TEXTS, encoding='utf-8'))
+def run(arm, hard=False):
+    texts = {**json.load(open(TEXTS, encoding='utf-8')), **HARD_TEXTS}
     done = {r['id'] for r in rows() if r['arm'] == arm}
     ai = Claude() if arm != 'rules' else None
     todo = [(i, c) for i, c in enumerate(REPLIES)]
-    todo = todo[::4] if arm == 'repeat' else todo + [(60 + i, c) for i, c in enumerate(FIRST)]
+    todo = [(200 + i, c) for i, c in enumerate(HARD)] if hard else todo[::4] if arm == 'repeat' else todo + [(60 + i, c) for i, c in enumerate(FIRST)]
     for i, c in todo:
         if c['id'] in done:
             continue
@@ -150,28 +152,35 @@ def run(arm):
 
 
 def report():
-    all_rows, kind = rows(), {c['id']: c['right'] for c in REPLIES}
-    score = {}
-    for arm in ('rules', 'one_call', 'agent', 'repeat'):
+    everything, kind, score = rows(), {c['id']: c['right'] for c in REPLIES + HARD}, {}
+    for hard, arm in [(h, a) for h in (False, True) for a in ('rules', 'one_call', 'agent', 'repeat')[:3 if h else 4]]:
+        all_rows = [r for r in everything if r['id'].startswith('X') == hard]
         rs = [r for r in all_rows if r['arm'] == arm]
+        if arm == 'rules':
+            print('\nROUND 2: 16 hard replies' if hard else 'ROUND 1: 43 replies, 6 first reports')
         rep, dia = [r for r in rs if r['id'] in kind], [r for r in rs if r['id'] not in kind]
         wrong = lambda s, key='final': sum(r[key] == s != r['expected'] for r in rep)
-        score[arm] = (sum(r['good'] for r in rep), len(rep), wrong('close'), wrong('push_back'))
-        print(f"{arm:9} next step {score[arm][0]} of {len(rep)} | wrong close {wrong('close')} | false push-back {wrong('push_back')} | owner {sum(r['good'] for r in dia)} of {len(dia)}"
+        score[arm, hard] = (sum(r['good'] for r in rep), len(rep), wrong('close'), wrong('push_back'))
+        print(f"{arm:9} next step {score[arm, hard][0]} of {len(rep)} | wrong close {wrong('close')} | false push-back {wrong('push_back')} | owner {sum(r['good'] for r in dia)} of {len(dia)}"
               f" | first try right {sum(r['first'] == r['expected'] for r in rep)} | refused by code {sum(bool(r.get('refused')) for r in rs)} | calls {sum(r['calls'] for r in rs)}")
         for s in agent.STEPS:
             print(f"            {s:10} {sum(r['good'] for r in rep if r['expected'] == s)} of {sum(r['expected'] == s for r in rep)}")
         print('          misses:', ', '.join(f"{r['id']} {r['expected']}->{r['final']}" for r in rep if not r['good']) or 'none',
               '|', ', '.join(f"{r['id']} {r['expected']}->{r['owner']}" for r in dia if not r['good']) or 'none')
-    g, n, wc, wp = score['agent']
-    tests = [('no wrong close, no false push-back', wc + wp == 0), ('at least 37 of 43', g >= 37 and n == 43), ('more than the rules', g > score['rules'][0]), ('not fewer than one call', g >= score['one_call'][0])]
+    g, n, wc, wp = score['agent', False]
+    print('\nPass mark (round 1)')
+    tests = [('no wrong close, no false push-back', wc + wp == 0), ('at least 37 of 43', g >= 37 and n == 43), ('more than the rules', g > score['rules', False][0]), ('not fewer than one call', g >= score['one_call', False][0])]
     print(*(f"{'PASS' if ok else 'FAIL'}: {t}" for t, ok in tests), sep='\n')
-    same = {r['id']: r['final'] for r in all_rows if r['arm'] == 'agent'}
-    rep = [r for r in all_rows if r['arm'] == 'repeat']
+    same = {r['id']: r['final'] for r in everything if r['arm'] == 'agent'}
+    rep = [r for r in everything if r['arm'] == 'repeat']
     print(f"repeat run: same step in {sum(same.get(r['id']) == r['final'] for r in rep)} of {len(rep)}")
 
 
 if __name__ == '__main__':
     what = sys.argv[1]
     sys.stdout.reconfigure(encoding='utf-8')
-    dict(truth=truth, report=report).get(what, lambda: run(what))()
+    if what == 'hard':
+        for one in sys.argv[2:] or ('rules', 'one_call', 'agent'):
+            run(one, True)
+    else:
+        dict(truth=truth, report=report).get(what, lambda: run(what))()

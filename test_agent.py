@@ -176,6 +176,14 @@ class Messages(Base):
         agent.turn(c, Fake(*[decide('send', message='Our records show 777 of 888 failed.')] * 3), self.down)
         self.assertEqual(c['status'], 'PERSON')
 
+    def test_a_missing_merchant_name_is_taken_from_the_case(self):
+        c = self.play(self.m3, decide('push_back', owner='merchant'), reply='all fine', to='merchant M3')
+        self.assertEqual((c['status'], c['draft']['to']), ('APPROVE', 'merchant M3'))
+
+    def test_their_ticket_number_may_be_quoted(self):
+        self.assertFalse(self.bad('Ref SR-4410927: please check.', reply='hi, ticket SR-4410927'))
+        self.assertTrue(self.bad('4410927 debits failed.', reply='hi, ticket SR-4410927'))
+
     def test_long_names_quotes_and_own_figures_are_no_leak(self):
         c = self.case(self.down)
         c['bank'] = 'South Indian Bank'

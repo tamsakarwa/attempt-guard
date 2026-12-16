@@ -130,8 +130,9 @@ def figures(case, d, now):
     ours |= {hm(clock_time(g[-5:], now) + 900) for _, r in results(case) for g in r.get('groups', {}) if g.startswith('15 minutes from')}
     theirs = heard(case)
     bad = {x for p in WORDS for x in re.findall(p, re.sub(PAIR, ' ', clean(d['message']), flags=re.I), re.I)} | {x for x in found(d['why']) - ours - theirs if ' of ' in x or '%' in x}
+    tickets = set(re.findall(r'(?<=[A-Za-z][-/])\d{4,}', ' '.join(e['text'] for e in case['events'] if e.get('reply'))))
     for sentence in re.split(r'(?<=[.!?])\s+|\n', d['subject'] + '\n' + d['message']):
-        new = found(sentence) - ours
+        new = found(sentence) - ours - {t for t in tickets if re.search(rf'(?<=[A-Za-z][-/]){t}', sentence)}      # their ticket number, as they wrote it
         bad |= new - theirs if re.search(r'\byou(?:r|rs)?\b', sentence, re.I) else new
     return sorted(bad)
 
@@ -182,6 +183,8 @@ def refuse(case, d, checks, now):
     if step in WRITES:
         if d['owner'] == 'unclear' or not d['message'].strip():
             return bad + ['a message needs one clear receiver and a text; otherwise choose person']
+        if d['owner'] == 'merchant':                                    # the name may be left out when the case already shows it
+            d['merchant_name'] = re.sub(r'^merchant ', '', d.get('merchant_name') or what['merchant'] or (case['to'] or '').partition('merchant ')[2])
         if d['owner'] == 'merchant' and not any(f"merchant {d.get('merchant_name')}" in r.get('groups', {}) for _, r in results(case)):
             return bad + ['merchant_name must be a merchant shown by a compare check']
         party = label(d['owner'], d.get('merchant_name'), case['bank'])
