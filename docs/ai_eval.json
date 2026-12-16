@@ -1,0 +1,614 @@
+[
+ {
+  "case": "SBI fully down",
+  "accepted": [
+   "bank"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "SBI",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "1898 of 1898 failed technically",
+   "other_banks_same_time": "34 of 6068 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "394 of 394 failed technically",
+    "merchant M2": "358 of 358 failed technically",
+    "merchant M3": "419 of 419 failed technically",
+    "merchant M4": "359 of 359 failed technically",
+    "merchant M5": "368 of 368 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "771 of 771 failed technically",
+    "attempt number 2": "898 of 898 failed technically",
+    "attempt number 3": "229 of 229 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "137 of 137 failed technically",
+    "window from 06:15": "426 of 426 failed technically",
+    "window from 06:30": "376 of 376 failed technically",
+    "window from 06:45": "411 of 411 failed technically",
+    "window from 07:00": "388 of 388 failed technically",
+    "window from 07:15": "160 of 160 failed technically"
+   },
+   "error_codes": {
+    "bank_down": 1898
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0007976/2 (M2)",
+    "d0007984/1 (M5)",
+    "d0007991/2 (M2)"
+   ]
+  },
+  "owner": "bank",
+  "why": "All SBI attempts failed technically: 1898 of 1898. The failures cover all five merchants and all three attempt numbers, so one merchant's set-up or our retry path does not explain them. Other banks were fine at the same time, with 34 of 6068 failed technically. Every failure has the code bank_down.",
+  "check_next": "Check whether SBI debits after 07:20 IST succeed. The last window in the facts, from 07:15, still shows 160 of 160 failed, so recovery is not confirmed. The guard shows \"no pause\", so decide whether to hold SBI retries until SBI confirms recovery. If SBI sees no fault, check our own route to SBI.",
+  "subject": "SBI UPI AutoPay debits: 1898 of 1898 failed, 06:10 to 07:20 IST",
+  "message": "Hello SBI support team,\n\nUPI AutoPay debits for SBI customers failed from 06:10 to 07:20 IST. In our records, 1898 of 1898 attempts failed technically. All of them have the error code bank_down.\n\nThe failures affected every merchant with SBI attempts in this window. First attempts and retries failed alike. At the same time, 34 of 6068 attempts at other banks failed technically. This points to a problem on the SBI side.\n\nExample attempt references:\n- d0007976/2\n- d0007984/1\n- d0007991/2\n\nIn the last part of the window, from 07:15, all 160 of 160 attempts still failed. We cannot confirm recovery from these records.\n\nPlease check your UPI AutoPay debit service for this window, and tell us the cause and whether the service is now restored.\n\nThank you,\nPayment Operations",
+  "by": "AI",
+  "problems": []
+ },
+ {
+  "case": "PNB 40% failing for everybody",
+  "accepted": [
+   "bank"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "PNB",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "183 of 439 failed technically",
+   "other_banks_same_time": "50 of 7388 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "34 of 89 failed technically",
+    "merchant M2": "38 of 79 failed technically",
+    "merchant M3": "35 of 96 failed technically",
+    "merchant M4": "34 of 80 failed technically",
+    "merchant M5": "42 of 95 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "78 of 184 failed technically",
+    "attempt number 2": "87 of 210 failed technically",
+    "attempt number 3": "18 of 45 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "14 of 31 failed technically",
+    "window from 06:15": "41 of 95 failed technically",
+    "window from 06:30": "30 of 93 failed technically",
+    "window from 06:45": "50 of 116 failed technically",
+    "window from 07:00": "38 of 78 failed technically",
+    "window from 07:15": "10 of 26 failed technically"
+   },
+   "error_codes": {
+    "bank_down": 181,
+    "bank_technical_error": 2
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0007871/2 (M2)",
+    "d0007882/2 (M3)",
+    "d0007889/2 (M5)"
+   ]
+  },
+  "owner": "bank",
+  "why": "PNB had 183 of 439 debits fail technically, while other banks had 50 of 7388 in the same window. The failures are spread evenly over all merchants in the table, so it is not one merchant's set-up. First attempts fail about as often as retries (attempt 1: 78 of 184, attempt 2: 87 of 210, attempt 3: 18 of 45), so it is not our retry path. Almost all errors are bank_down (181).",
+  "check_next": "Check whether PNB debits after 07:20 IST still fail with bank_down. The last window, from 07:15, still shows 10 of 26 failed, so the facts do not show a recovery. The guard shows \"no pause\", so decide whether to hold PNB retries until the bank confirms it is stable.",
+  "subject": "PNB: UPI AutoPay debits failing with bank_down, 06:10 to 07:20 IST",
+  "message": "Hello PNB support team,\n\nUPI AutoPay debits to PNB accounts are failing at a high rate.\n\nTime window: 06:10 to 07:20 IST\nResult: 183 of 439 debits failed technically\nError codes: bank_down 181, bank_technical_error 2\n\nWhy we think the cause is on the PNB side:\n- Other banks in the same window: 50 of 7388 failed technically.\n- The failures are spread evenly over merchants.\n- First attempts and retries both fail. Attempt 1: 78 of 184. Attempt 2: 87 of 210. Attempt 3: 18 of 45.\n\nThe failures had not stopped in the last part of the window. From 07:15, 10 of 26 failed.\n\nExample attempt references:\n- d0007871/2\n- d0007882/2\n- d0007889/2\n\nRequest: please check your UPI debit systems for this window, and tell us the cause and whether the service is stable now.\n\nThank you,\nPayment Operations",
+  "by": "AI",
+  "problems": []
+ },
+ {
+  "case": "Small bank down",
+  "accepted": [
+   "bank"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "Bank 15",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "68 of 68 failed technically",
+   "other_banks_same_time": "54 of 7705 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "13 of 13 failed technically",
+    "merchant M2": "18 of 18 failed technically",
+    "merchant M3": "16 of 16 failed technically",
+    "merchant M4": "9 of 9 failed technically",
+    "merchant M5": "12 of 12 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "29 of 29 failed technically",
+    "attempt number 2": "30 of 30 failed technically",
+    "attempt number 3": "9 of 9 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "8 of 8 failed technically",
+    "window from 06:15": "9 of 9 failed technically",
+    "window from 06:30": "15 of 15 failed technically",
+    "window from 06:45": "15 of 15 failed technically",
+    "window from 07:00": "18 of 18 failed technically",
+    "window from 07:15": "3 of 3 failed technically"
+   },
+   "error_codes": {
+    "bank_down": 68
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0007811/1 (M2)",
+    "d0007829/2 (M5)",
+    "d0007920/2 (M1)"
+   ]
+  },
+  "owner": "bank",
+  "why": "All 68 of 68 attempts at Bank 15 failed technically, all with the error code bank_down. The failures cover all five merchants and all three attempt numbers, including 29 of 29 on attempt number 1, so neither one merchant's set-up nor our retry path explains them. Other banks were fine at the same time: 54 of 7705 failed technically.",
+  "check_next": "Check whether any Bank 15 attempt after 07:20 IST has succeeded. The guard shows \"no pause\", so decide whether to pause Bank 15 retries until the bank confirms recovery.",
+  "subject": "Bank 15: all UPI AutoPay debits failed, 06:10 to 07:20 IST",
+  "message": "Hello Bank 15 support team,\n\nUPI AutoPay debits to your bank are failing.\n\nTime window: 06:10 to 07:20 IST\nResult: 68 of 68 failed technically\nError code: bank_down on all 68\n\nWhat we compared:\n- Every merchant with attempts at your bank in this window was affected.\n- First attempts and retries both failed. On attempt number 1, 29 of 29 failed technically.\n- Other banks at the same time: 54 of 7705 failed technically.\n\nThis points to a problem on your side.\n\nExample attempt references:\n- d0007811/1\n- d0007829/2\n- d0007920/2\n\nPlease check your UPI AutoPay debit service for this window, and tell us the cause and when it is working again.\n\nThank you,\nPayment Operations",
+  "by": "AI",
+  "problems": []
+ },
+ {
+  "case": "One merchant fails at SBI",
+  "accepted": [
+   "merchant",
+   "unclear"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "SBI",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "396 of 1740 failed technically",
+   "other_banks_same_time": "30 of 6013 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "2 of 354 failed technically",
+    "merchant M2": "386 of 386 failed technically",
+    "merchant M3": "1 of 302 failed technically",
+    "merchant M4": "4 of 341 failed technically",
+    "merchant M5": "3 of 357 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "168 of 767 failed technically",
+    "attempt number 2": "183 of 820 failed technically",
+    "attempt number 3": "45 of 153 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "30 of 130 failed technically",
+    "window from 06:15": "96 of 402 failed technically",
+    "window from 06:30": "78 of 396 failed technically",
+    "window from 06:45": "74 of 396 failed technically",
+    "window from 07:00": "88 of 308 failed technically",
+    "window from 07:15": "30 of 108 failed technically"
+   },
+   "error_codes": {
+    "bank_down": 386,
+    "bank_technical_error": 10
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0007896/1 (M2)",
+    "d0007906/1 (M2)",
+    "d0007941/2 (M2)"
+   ]
+  },
+  "owner": "merchant",
+  "why": "Failures sit in one merchant. M2 had 386 of 386 failed. The other four merchants on SBI were nearly clean: 2 of 354, 1 of 302, 4 of 341 and 3 of 357. SBI was therefore working for others in the same window. Failures appear on attempt number 1 (168 of 767) as well as later attempts, so the retry path is not the cause. Other banks had 30 of 6013 failed. The main error code is bank_down (386), which suggests a bank outage, but the merchant split does not support that.",
+  "check_next": "Check M2's set-up for SBI debits: mandate details, merchant ID, VPA and any recent change. Also check M2's results on other banks, because the facts do not show them. Check if the bank_down code is mapped correctly for M2's attempts. If M2's set-up is correct, check our own routing for M2 and then ask SBI if it is blocking M2.",
+  "subject": "UPI AutoPay debits failing on SBI: 386 of 386, 06:10 to 07:20 IST",
+  "message": "Hello M2 support team,\n\nYour UPI AutoPay debits on SBI are failing. From 06:10 to 07:20 IST, 386 of 386 of your attempts failed technically.\n\nOther merchants were fine on SBI in the same window. This points to something specific to your set-up, not a general SBI outage. We have not confirmed the exact cause yet.\n\nExample attempts:\n- d0007896/1\n- d0007906/1\n- d0007941/2\n\nPlease check your AutoPay set-up for SBI, including mandate details, merchant ID and VPA, and reply with any recent change you find.\n\nRegards,\nPayment Operations",
+  "by": "AI",
+  "problems": []
+ },
+ {
+  "case": "One merchant half failing at Canara",
+  "accepted": [
+   "merchant",
+   "unclear"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "Canara",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "37 of 326 failed technically",
+   "other_banks_same_time": "60 of 7432 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "0 of 57 failed technically",
+    "merchant M2": "0 of 62 failed technically",
+    "merchant M3": "0 of 70 failed technically",
+    "merchant M4": "36 of 67 failed technically",
+    "merchant M5": "1 of 70 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "13 of 151 failed technically",
+    "attempt number 2": "20 of 147 failed technically",
+    "attempt number 3": "4 of 28 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "1 of 25 failed technically",
+    "window from 06:15": "13 of 83 failed technically",
+    "window from 06:30": "8 of 74 failed technically",
+    "window from 06:45": "8 of 81 failed technically",
+    "window from 07:00": "5 of 46 failed technically",
+    "window from 07:15": "2 of 17 failed technically"
+   },
+   "error_codes": {
+    "bank_down": 36,
+    "bank_technical_error": 1
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0007728/2 (M4)",
+    "d0007873/2 (M4)",
+    "d0007913/1 (M4)"
+   ]
+  },
+  "owner": "merchant",
+  "why": "The failures sit in one merchant. M4 had 36 of 67 failed technically. M1, M2 and M3 had 0 failures at the same bank, and M5 had 1 of 70. A bank fault would hit all merchants. Failures also appear on attempt number 1 (13 of 151), so this is not only our retry path. Other banks had 60 of 7432 failed technically, so there is no sign of a wide problem. One caution: the main error code is bank_down (36), which names the bank, but the spread over merchants does not support a bank outage.",
+  "check_next": "Check M4's debits at other banks in the same window. The facts do not show this. If they fail there too, M4's general set-up is the likely cause. If they fail only at Canara, check M4's mandate and merchant details for Canara, and ask why the code returned is bank_down. Also check whether anything changed in M4's configuration before 06:10 IST, on their side or ours.",
+  "subject": "Failed UPI AutoPay debits at Canara, 06:10 to 07:20 IST: please check your set-up",
+  "message": "Hello team,\n\nSome of your UPI AutoPay debits for Canara customers failed between 06:10 and 07:20 IST today.\n\nFailed: 36 of 67 of your attempts failed technically.\n\nComparison: other merchants were fine at the same bank in the same time window. This points to something specific to your set-up, not a general outage at the bank. We have not confirmed the exact cause yet.\n\nExample attempts:\n- d0007728/2\n- d0007873/2\n- d0007913/1\n\nOur request: please check your UPI AutoPay set-up for these three attempts, including the mandate details and the debit request data. Please reply with what you find, and tell us about any recent change on your side.\n\nThank you,\nPayment Operations",
+  "by": "AI",
+  "problems": []
+ },
+ {
+  "case": "One merchant fails at every bank",
+  "accepted": [
+   "gateway",
+   "merchant",
+   "unclear"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "SBI",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "376 of 1759 failed technically",
+   "other_banks_same_time": "1320 of 6056 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "3 of 345 failed technically",
+    "merchant M2": "6 of 379 failed technically",
+    "merchant M3": "4 of 330 failed technically",
+    "merchant M4": "1 of 343 failed technically",
+    "merchant M5": "362 of 362 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "139 of 770 failed technically",
+    "attempt number 2": "183 of 816 failed technically",
+    "attempt number 3": "54 of 173 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "24 of 142 failed technically",
+    "window from 06:15": "86 of 387 failed technically",
+    "window from 06:30": "62 of 352 failed technically",
+    "window from 06:45": "88 of 431 failed technically",
+    "window from 07:00": "88 of 340 failed technically",
+    "window from 07:15": "28 of 107 failed technically"
+   },
+   "error_codes": {
+    "bank_down": 362,
+    "bank_technical_error": 14
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0007964/2 (M5)",
+    "d0007984/3 (M5)",
+    "d0007989/1 (M5)"
+   ]
+  },
+  "owner": "merchant",
+  "why": "The failures sit in one merchant. M5 had 362 of 362 failed technically. The other four merchants on SBI had between 1 and 6 failures each, so SBI was working for them. Attempt number 1 also failed (139 of 770), so this is not only a retry problem. The bank_down code (362) points to the bank, but the merchant split does not support that. Other banks also had failures at the same time (1320 of 6056), which also points away from SBI. The facts do not split those failures by merchant, so we cannot yet say M5 is the cause there too.",
+  "check_next": "Split the other banks' failures by merchant. If M5 fails there too and other merchants do not, the M5 set-up is confirmed. Also check whether the 362 bank_down codes are all from M5, and whether M5's set-up or our configuration for M5 changed before 06:10 IST.",
+  "subject": "All your UPI AutoPay debits on SBI failed, 06:10 to 07:20 IST",
+  "message": "Hello M5 support team,\n\nYour UPI AutoPay debits for SBI customers failed between 06:10 and 07:20 IST. 362 of 362 attempts failed technically.\n\nOther merchants were fine on SBI in the same time window. This points to your AutoPay set-up and not to the bank. We have not confirmed the exact cause yet.\n\nExample attempts:\n- d0007964/2\n- d0007984/3\n- d0007989/1\n\nPlease check your AutoPay set-up, including the merchant details and mandate details you send with each debit, and reply with any change made before 06:10 IST.\n\nThank you,\nPayment Operations",
+  "by": "AI",
+  "problems": []
+ },
+ {
+  "case": "Retries fail at SBI",
+  "accepted": [
+   "gateway"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "SBI",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "1027 of 1794 failed technically",
+   "other_banks_same_time": "39 of 6020 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "198 of 328 failed technically",
+    "merchant M2": "208 of 360 failed technically",
+    "merchant M3": "218 of 382 failed technically",
+    "merchant M4": "177 of 333 failed technically",
+    "merchant M5": "226 of 391 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "11 of 778 failed technically",
+    "attempt number 2": "814 of 814 failed technically",
+    "attempt number 3": "202 of 202 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "41 of 138 failed technically",
+    "window from 06:15": "184 of 415 failed technically",
+    "window from 06:30": "192 of 420 failed technically",
+    "window from 06:45": "174 of 385 failed technically",
+    "window from 07:00": "329 of 329 failed technically",
+    "window from 07:15": "107 of 107 failed technically"
+   },
+   "error_codes": {
+    "bank_down": 1016,
+    "bank_technical_error": 11
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0007969/2 (M5)",
+    "d0007971/3 (M2)",
+    "d0007994/2 (M5)"
+   ]
+  },
+  "owner": "gateway",
+  "why": "Failures start at attempt 2. Attempt number 1 had 11 of 778 failed, so SBI was answering first attempts. Attempt number 2 had 814 of 814 failed and attempt number 3 had 202 of 202 failed. All five merchants are affected at a similar level, so it is not one merchant's set-up. Other banks had only 39 of 6020 failed, so the fault seems limited to our retry path for SBI. The main error code is bank_down (1016), but the good first attempts do not fit a bank that is down.",
+  "check_next": "Compare the request and route of a failed retry, such as d0007969/2, with its first attempt. Check whether bank_down came from SBI or was set by our own code, for example from an old bank status. Also split the windows from 07:00 (329 of 329 failed) and 07:15 (107 of 107 failed) by attempt number. If first attempts failed there too, SBI may also have a problem.",
+  "subject": "SBI UPI AutoPay: all retries failing from attempt 2, 06:10 to 07:20 IST",
+  "message": "Hello team,\n\nSBI UPI AutoPay debits failed from 06:10 to 07:20 IST. In total, 1027 of 1794 failed technically.\n\nThe failures are in the retries:\n- Attempt number 1: 11 of 778 failed\n- Attempt number 2: 814 of 814 failed\n- Attempt number 3: 202 of 202 failed\n\nAll five merchants are affected at a similar level. Other banks had 39 of 6020 failed in the same time. This points to our retry path for SBI, not to the bank or one merchant.\n\nThe main error code is bank_down (1016). We have not confirmed whether SBI sent this code or our own code set it.\n\nAll attempts in the windows from 07:00 (329 of 329) and 07:15 (107 of 107) failed. We do not have these split by attempt number.\n\nExample attempts: d0007969/2, d0007971/3, d0007994/2.\n\nRequest: please trace these three retries against their first attempts, find why SBI retries fail, and fix the retry path. The guard shows \"no pause\", so please also decide whether to hold SBI retries until the fix is live.\n\nThank you,\nPayment Operations",
+  "by": "AI",
+  "problems": []
+ },
+ {
+  "case": "70% of retries fail at Union Bank",
+  "accepted": [
+   "gateway"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "Union Bank",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "212 of 495 failed technically",
+   "other_banks_same_time": "58 of 7350 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "38 of 97 failed technically",
+    "merchant M2": "48 of 110 failed technically",
+    "merchant M3": "44 of 107 failed technically",
+    "merchant M4": "44 of 100 failed technically",
+    "merchant M5": "38 of 81 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "5 of 215 failed technically",
+    "attempt number 2": "158 of 217 failed technically",
+    "attempt number 3": "49 of 63 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "20 of 41 failed technically",
+    "window from 06:15": "45 of 130 failed technically",
+    "window from 06:30": "24 of 93 failed technically",
+    "window from 06:45": "31 of 111 failed technically",
+    "window from 07:00": "74 of 93 failed technically",
+    "window from 07:15": "18 of 27 failed technically"
+   },
+   "error_codes": {
+    "bank_down": 202,
+    "bank_technical_error": 10
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0007888/2 (M4)",
+    "d0007913/2 (M4)",
+    "d0007925/3 (M1)"
+   ]
+  },
+  "owner": "gateway",
+  "why": "Failures start at attempt 2. Attempt 1 is almost clean (5 of 215 failed), while attempt 2 (158 of 217) and attempt 3 (49 of 63) mostly fail. If the bank were down, first attempts in the same window should fail too. All five merchants are affected, so it is not one merchant's set-up. Other banks had few failures (58 of 7350), so the fault seems limited to retries for Union Bank. One point against this: most failures carry the code bank_down (202). The facts do not show whether the bank sent that code or our retry code set it.",
+  "check_next": "Compare the raw request and response of a failed retry with a first attempt to Union Bank that succeeded. Check the route, the request fields, the mandate and transaction references, and the retry timing. Confirm whether bank_down came from the bank or was set by our code. If the bank sent it on correct retry requests, take the case to the bank.",
+  "subject": "Union Bank UPI AutoPay: retries failing from attempt 2, 06:10 to 07:20 IST",
+  "message": "Hello team,\n\nUPI AutoPay retries to Union Bank are failing. First attempts are mostly fine.\n\nTime window: 06:10 to 07:20 IST\nUnion Bank total: 212 of 495 failed technically\n\nBy attempt number:\n- Attempt 1: 5 of 215 failed\n- Attempt 2: 158 of 217 failed\n- Attempt 3: 49 of 63 failed\n\nOther banks at the same time: 58 of 7350 failed technically.\nAll five merchants in the data are affected, so this does not look like one merchant's set-up.\n\nError codes: bank_down 202, bank_technical_error 10. The code points to the bank, but first attempts in the same window mostly went through. We have not confirmed whether the bank sent this code or our retry code set it.\n\nFailed attempts to trace:\n- d0007888/2\n- d0007913/2\n- d0007925/3\n\nRequest: please trace these three attempts through the retry path for Union Bank, compare them with a successful first attempt, and tell us what differs and where the bank_down code came from.\n\nThank you,\nPayment Operations",
+  "by": "AI",
+  "problems": []
+ },
+ {
+  "case": "Retries fail at every bank",
+  "accepted": [
+   "gateway"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "HDFC",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "195 of 357 failed technically",
+   "other_banks_same_time": "4487 of 7669 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "42 of 75 failed technically",
+    "merchant M2": "50 of 83 failed technically",
+    "merchant M3": "41 of 73 failed technically",
+    "merchant M4": "24 of 58 failed technically",
+    "merchant M5": "38 of 68 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "0 of 162 failed technically",
+    "attempt number 2": "141 of 141 failed technically",
+    "attempt number 3": "54 of 54 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "11 of 32 failed technically",
+    "window from 06:15": "29 of 69 failed technically",
+    "window from 06:30": "30 of 74 failed technically",
+    "window from 06:45": "33 of 90 failed technically",
+    "window from 07:00": "67 of 67 failed technically",
+    "window from 07:15": "25 of 25 failed technically"
+   },
+   "error_codes": {
+    "bank_down": 195
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0007886/3 (M2)",
+    "d0007892/2 (M3)",
+    "d0007992/2 (M3)"
+   ]
+  },
+  "owner": "gateway",
+  "why": "Attempt number 1 had 0 of 162 failed technically. Attempt number 2 had 141 of 141 and attempt number 3 had 54 of 54. Failures start only from attempt 2, which points to our retry path. All five merchants are affected, so it is not one merchant's set-up. Other banks also failed at the same time (4487 of 7669), so it is not this bank alone. The bank_down code does not fit a bank outage, because first attempts did not fail.",
+  "check_next": "Compare the request and response logs of a failed retry with a first attempt that did not fail technically. Check whether bank_down came from the bank or was set by our own code. Check for recent changes to retry code or retry routing. Also split the other banks' failures by attempt number, as the facts do not show that split.",
+  "subject": "UPI AutoPay retries failing from attempt 2, HDFC, 06:10 to 07:20 IST",
+  "message": "Hello team,\n\nUPI AutoPay retries are failing on HDFC debits. The likely cause is our own retry path.\n\nTime window: 06:10 to 07:20 IST\nFailed: 195 of 357 failed technically\nError code: bank_down on all 195\n\nBy attempt number:\n- Attempt number 1: 0 of 162 failed technically\n- Attempt number 2: 141 of 141 failed technically\n- Attempt number 3: 54 of 54 failed technically\n\nFirst attempts to the same bank did not fail technically in this window. Every retry did. This does not look like a bank outage, even though the code says bank_down.\n\nAll five merchants in the data are affected. Other banks also failed at the same time: 4487 of 7669 failed technically. We do not yet have the attempt number split for those banks.\n\nExample attempts:\n- d0007886/3\n- d0007892/2\n- d0007992/2\n\nThe guard shows \"no pause\".\n\nRequest: please trace these three attempts through the retry code and routing, and tell us whether bank_down came from the bank or was set on our side.\n\nThank you,\nPayment Operations",
+  "by": "AI",
+  "problems": []
+ },
+ {
+  "case": "Every bank fails",
+  "accepted": [
+   "gateway",
+   "unclear"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "SBI",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "1867 of 1867 failed technically",
+   "other_banks_same_time": "6450 of 6450 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "362 of 362 failed technically",
+    "merchant M2": "379 of 379 failed technically",
+    "merchant M3": "360 of 360 failed technically",
+    "merchant M4": "345 of 345 failed technically",
+    "merchant M5": "421 of 421 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "760 of 760 failed technically",
+    "attempt number 2": "874 of 874 failed technically",
+    "attempt number 3": "233 of 233 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "138 of 138 failed technically",
+    "window from 06:15": "381 of 381 failed technically",
+    "window from 06:30": "387 of 387 failed technically",
+    "window from 06:45": "412 of 412 failed technically",
+    "window from 07:00": "396 of 396 failed technically",
+    "window from 07:15": "153 of 153 failed technically"
+   },
+   "error_codes": {
+    "bank_down": 1867
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0007989/1 (M5)",
+    "d0007990/1 (M1)",
+    "d0007994/2 (M5)"
+   ]
+  },
+  "owner": "gateway",
+  "why": "Every debit failed, at SBI (1867 of 1867) and at other banks (6450 of 6450) in the same window. So this is not only SBI. All five merchants and all three attempt numbers failed fully, so it is not one merchant or only the retry path. The shared point in our records is our own routing or connection to UPI. This is the most likely owner, not a proven one: a fault in the UPI network outside us would look the same.",
+  "check_next": "Trace the three references through our routing logs. Check whether each request left our system, and whether the bank_down code came from outside or was set by our own code. If the requests left correctly and the error came from outside, take it to the UPI network side. Also check which error codes the other banks' failures carry, as the facts do not show them.",
+  "subject": "All UPI AutoPay debits failing across banks, 06:10 to 07:20 IST: check our routing",
+  "message": "Internal ticket for the gateway routing team\n\nFrom 06:10 to 07:20 IST, all UPI AutoPay debits in our records failed technically.\n\n- SBI: 1867 of 1867 failed.\n- Other banks, same time: 6450 of 6450 failed.\n- All five merchants in the SBI data failed fully.\n- Attempt number 1 failed too: 760 of 760. So this is not only the retry path.\n\nAll 1867 SBI failures carry the code bank_down. Other banks failed at the same time, so an SBI outage alone does not explain this. The likely cause is our shared routing or our connection to UPI. A fault in the UPI network is not ruled out.\n\nSBI attempt references:\n- d0007989/1\n- d0007990/1\n- d0007994/2\n\nRequest: please trace these three attempts through our routing logs and tell us where they failed, including whether bank_down came from outside or was set by our own code.",
+  "by": "AI",
+  "problems": []
+ },
+ {
+  "case": "Every bank 30% failing",
+  "accepted": [
+   "gateway",
+   "unclear"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "Kotak",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "123 of 407 failed technically",
+   "other_banks_same_time": "2267 of 7569 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "22 of 82 failed technically",
+    "merchant M2": "23 of 77 failed technically",
+    "merchant M3": "24 of 64 failed technically",
+    "merchant M4": "36 of 97 failed technically",
+    "merchant M5": "18 of 87 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "51 of 166 failed technically",
+    "attempt number 2": "59 of 195 failed technically",
+    "attempt number 3": "13 of 46 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "10 of 25 failed technically",
+    "window from 06:15": "28 of 87 failed technically",
+    "window from 06:30": "29 of 100 failed technically",
+    "window from 06:45": "23 of 89 failed technically",
+    "window from 07:00": "23 of 78 failed technically",
+    "window from 07:15": "10 of 28 failed technically"
+   },
+   "error_codes": {
+    "bank_down": 123
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0007729/1 (M5)",
+    "d0007878/2 (M4)",
+    "d0007957/1 (M3)"
+   ]
+  },
+  "owner": "unclear",
+  "why": "Other banks failed in much the same way at the same time (2267 of 7569, against 123 of 407 for Kotak), so this does not point to Kotak, even though all 123 errors say bank_down. All five merchants had failures, so it is not one merchant. Attempt 1 failed too (51 of 166), so it is not only our retry path. The cause looks shared across banks. It could be our own routing or the UPI network outside us, and the facts do not separate these.",
+  "check_next": "Split the failures at all banks from 06:10 to 07:20 IST by our route or connection, and by error code. If they sit on one route, the owner is gateway. If all routes fail alike, check for a UPI network incident at that time. Also check the raw responses behind bank_down, to see whether the code came from the bank or was set by our own mapping.",
+  "subject": "Internal note: UPI AutoPay failures across banks, 06:10 to 07:20 IST, owner not clear",
+  "message": "Hello team,\n\nFrom 06:10 to 07:20 IST, 123 of 407 UPI AutoPay attempts at Kotak failed technically. All 123 have the error code bank_down.\n\nThis does not look like a Kotak-only problem. At the same time, 2267 of 7569 attempts at other banks failed technically.\n\nIt is also not one merchant or only our retries:\n- All five merchants had failures, from 18 of 87 (M5) to 36 of 97 (M4).\n- Attempt 1: 51 of 166 failed. Attempt 2: 59 of 195 failed. Attempt 3: 13 of 46 failed.\n\nThe cause looks shared across banks. It may be our routing or the UPI network. We cannot tell which from these facts.\n\nExample attempts: d0007729/1, d0007878/2, d0007957/1.\n\nRequest: please split the failures at all banks in this window by route and raw response code, starting with these three attempts, and tell us whether they sit on one of our routes. Please do not raise this with Kotak until that is checked.\n\nThank you,\nPayment Operations",
+  "by": "AI",
+  "problems": []
+ },
+ {
+  "case": "Nothing is wrong",
+  "accepted": [
+   "unclear"
+  ],
+  "right": true,
+  "facts": {
+   "bank": "SBI",
+   "time_window": "06:10 to 07:20 IST",
+   "this_bank": "16 of 1762 failed technically",
+   "other_banks_same_time": "36 of 5980 failed technically",
+   "still_without_answer": 0,
+   "by_merchant": {
+    "merchant M1": "1 of 333 failed technically",
+    "merchant M2": "7 of 350 failed technically",
+    "merchant M3": "1 of 374 failed technically",
+    "merchant M4": "5 of 353 failed technically",
+    "merchant M5": "2 of 352 failed technically"
+   },
+   "by_attempt_number": {
+    "attempt number 1": "9 of 792 failed technically",
+    "attempt number 2": "7 of 809 failed technically",
+    "attempt number 3": "0 of 161 failed technically"
+   },
+   "by_15_minutes": {
+    "window from 06:00": "1 of 119 failed technically",
+    "window from 06:15": "4 of 425 failed technically",
+    "window from 06:30": "9 of 418 failed technically",
+    "window from 06:45": "1 of 414 failed technically",
+    "window from 07:00": "1 of 288 failed technically",
+    "window from 07:15": "0 of 98 failed technically"
+   },
+   "error_codes": {
+    "bank_technical_error": 16
+   },
+   "guard": "no pause",
+   "failed_attempt_references": [
+    "d0006379/2 (M5)",
+    "d0006596/2 (M2)",
+    "d0007497/2 (M3)"
+   ]
+  },
+  "owner": "unclear",
+  "why": "The facts do not separate the owners. SBI had 16 of 1762 failed, and other banks had 36 of 5980 failed in the same window. Both levels are low, and the gap is too small to blame SBI. Failures appear at all five merchants, but M2 (7 of 350) and M4 (5 of 353) have most of them, so they are neither evenly spread nor limited to one merchant. The retry path is unlikely: attempt 1 had 9 of 792 failed, attempt 2 had 7 of 809 and attempt 3 had 0 of 161. All 16 errors are bank_technical_error, but that code alone does not prove the cause.",
+  "check_next": "Check the window from 06:30 (9 of 418 failed) first. See whether those failures belong mainly to M2 and M4. Then compare M2 and M4 at other banks in the same window. If they also fail more there, look at the merchant set-up. If they fail more only at SBI, ask SBI to trace the references. Also check whether other banks rose in the window from 06:30.",
+  "subject": "Internal note: SBI UPI AutoPay failures, 06:10 to 07:20 IST, owner unclear",
+  "message": "Hello team,\n\nBetween 06:10 and 07:20 IST, 16 of 1762 SBI UPI AutoPay attempts failed technically. All 16 have the code bank_technical_error. No attempts are still without an answer. The guard shows no pause.\n\nThe owner is not clear yet:\n- Other banks: 36 of 5980 failed in the same window. SBI is not clearly different.\n- Merchants: M2 had 7 of 350 failed and M4 had 5 of 353. M1, M3 and M5 had 1 or 2 failures each.\n- Attempt number: attempt 1 had 9 of 792 failed and attempt 2 had 7 of 809. This does not point to our retry path.\n- Time: the window from 06:30 had 9 of 418 failed. By the window from 07:15 it was 0 of 98.\n\nExample references: d0006379/2 (M5), d0006596/2 (M2), d0007497/2 (M3).\n\nRequest: please split the failures in the window from 06:30 by merchant, and compare M2 and M4 at SBI with the same merchants at other banks. Please do not contact SBI or a merchant about this until that check is done.\n\nThank you.",
+  "by": "AI",
+  "problems": []
+ }
+]

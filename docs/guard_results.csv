@@ -1,0 +1,153 @@
+scenario,policy,days,debits,not_reached,wasted,worse_off,worse_never,better_off,hours,pauses,violations
+SBI down 1h from 05:00,hourly,1,11814.0,0.0,5851.0,0.0,0.0,0.0,1.0,0.0,0.0
+SBI down 1h from 05:00,hourly + guard,1,11814.0,0.0,51.0,0.0,0.0,2224.0,0.42,1.0,0.0
+SBI down 1h from 05:00,3-hourly,1,11814.0,0.0,5851.0,0.0,0.0,0.0,3.0,0.0,0.0
+SBI down 1h from 05:00,3-hourly + guard,1,11814.0,0.0,51.0,0.0,0.0,1647.0,0.42,1.0,0.0
+SBI down 2h from 05:00,hourly,1,11814.0,50.0,17658.0,0.0,0.0,0.0,1.0,0.0,0.0
+SBI down 2h from 05:00,hourly + guard,1,11814.0,0.0,71.0,0.0,0.0,5484.0,1.42,1.0,0.0
+SBI down 2h from 05:00,3-hourly,1,11814.0,0.0,11807.0,0.0,0.0,0.0,3.0,0.0,0.0
+SBI down 2h from 05:00,3-hourly + guard,1,11814.0,0.0,71.0,0.0,0.0,3332.0,1.42,1.0,0.0
+SBI down 4h from 05:00,hourly,1,11814.0,11807.0,35435.0,0.0,0.0,0.0,2.0,0.0,0.0
+SBI down 4h from 05:00,hourly + guard,1,11814.0,0.0,111.0,0.0,0.0,11810.0,3.42,1.0,0.0
+SBI down 4h from 05:00,3-hourly,1,11814.0,1.0,17665.0,0.0,0.0,0.0,6.42,0.0,0.0
+SBI down 4h from 05:00,3-hourly + guard,1,11814.0,0.0,111.0,0.0,0.0,3387.0,3.41,1.0,0.0
+SBI down 8h from 05:00,hourly,1,11814.0,11814.0,35442.0,0.0,0.0,0.0,,0.0,0.0
+SBI down 8h from 05:00,hourly + guard,1,11814.0,0.0,131.0,0.0,0.0,11814.0,7.42,1.0,0.0
+SBI down 8h from 05:00,3-hourly,1,11814.0,1.0,23569.0,0.0,0.0,0.0,7.33,0.0,0.0
+SBI down 8h from 05:00,3-hourly + guard,1,11814.0,0.0,11814.0,0.0,0.0,4512.0,7.41,1.0,0.0
+SBI down 12h from 05:00,hourly,1,11814.0,11814.0,35442.0,0.0,0.0,0.0,,0.0,0.0
+SBI down 12h from 05:00,hourly + guard,1,11814.0,0.0,11636.0,0.0,0.0,11814.0,15.92,1.0,0.0
+SBI down 12h from 05:00,3-hourly,1,11814.0,11756.0,47197.0,0.0,0.0,0.0,14.51,0.0,0.0
+SBI down 12h from 05:00,3-hourly + guard,1,11814.0,112.0,34166.0,0.0,0.0,11644.0,15.84,1.0,0.0
+SBI down 4h from 06:00 (mid-batch),hourly,1,11814.0,6024.0,26441.0,0.0,0.0,0.0,0.0,0.0,0.0
+SBI down 4h from 06:00 (mid-batch),hourly + guard,1,11814.0,0.0,995.0,0.0,0.0,10234.0,6.4,1.0,0.0
+SBI down 4h from 06:00 (mid-batch),3-hourly,1,11814.0,0.0,16143.0,0.0,0.0,0.0,6.13,0.0,0.0
+SBI down 4h from 06:00 (mid-batch),3-hourly + guard,1,11814.0,0.0,5963.0,0.0,0.0,3922.0,6.49,1.0,0.0
+"SBI down 4h, no answers at all (timeouts)",hourly,1,11814.0,11814.0,11814.0,0.0,0.0,0.0,,0.0,0.0
+"SBI down 4h, no answers at all (timeouts)",hourly + guard,1,11814.0,278.0,308.0,0.0,0.0,11536.0,3.43,1.0,0.0
+"SBI down 4h, no answers at all (timeouts)",3-hourly,1,11814.0,11814.0,11814.0,0.0,0.0,0.0,,0.0,0.0
+"SBI down 4h, no answers at all (timeouts)",3-hourly + guard,1,11814.0,278.0,308.0,0.0,0.0,11536.0,3.4,1.0,0.0
+SBI 40% failing for 4h,hourly,1,11814.0,745.0,11916.0,0.0,0.0,0.0,0.0,0.0,0.0
+SBI 40% failing for 4h,hourly + guard,1,11814.0,745.0,11916.0,0.0,0.0,0.0,0.0,0.0,0.0
+SBI 40% failing for 4h,3-hourly,1,11814.0,0.0,6591.0,0.0,0.0,0.0,0.0,0.0,0.0
+SBI 40% failing for 4h,3-hourly + guard,1,11814.0,0.0,6591.0,0.0,0.0,0.0,0.0,0.0,0.0
+SBI 60% failing for 4h,hourly,1,11814.0,2602.0,19093.0,0.0,0.0,0.0,0.0,0.0,0.0
+SBI 60% failing for 4h,hourly + guard,1,11814.0,0.0,87.0,0.0,0.0,7162.0,3.45,2.0,0.0
+SBI 60% failing for 4h,3-hourly,1,11814.0,0.0,10167.0,0.0,0.0,0.0,3.0,0.0,0.0
+SBI 60% failing for 4h,3-hourly + guard,1,11814.0,0.0,87.0,0.0,0.0,2348.0,3.4,2.0,0.0
+"SBI up and down: 1h down, 30 min up, 4 times",hourly,1,11814.0,121.0,20451.0,0.0,0.0,0.0,1.0,0.0,0.0
+"SBI up and down: 1h down, 30 min up, 4 times",hourly + guard,1,11814.0,19.0,6861.0,18.0,18.0,5904.0,0.89,4.0,0.0
+"SBI up and down: 1h down, 30 min up, 4 times",3-hourly,1,11814.0,1.0,17609.0,0.0,0.0,0.0,7.01,0.0,0.0
+"SBI up and down: 1h down, 30 min up, 4 times",3-hourly + guard,1,11814.0,0.0,4411.0,447.0,0.0,2425.0,0.89,4.0,0.0
+5 large banks down 4h together,hourly,1,22528.0,22517.0,67573.0,0.0,0.0,0.0,2.0,0.0,0.0
+5 large banks down 4h together,hourly + guard,1,22528.0,0.0,485.0,0.0,0.0,22522.0,3.33,5.0,0.0
+5 large banks down 4h together,3-hourly,1,22528.0,2.0,33737.0,0.0,0.0,0.0,6.61,0.0,0.0
+5 large banks down 4h together,3-hourly + guard,1,22528.0,0.0,485.0,0.0,0.0,7379.0,3.33,5.0,0.0
+10 small banks down 4h together,hourly,1,3439.0,3436.0,10314.0,0.0,0.0,0.0,2.0,0.0,0.0
+10 small banks down 4h together,hourly + guard,1,3439.0,0.0,480.0,0.0,0.0,3438.0,3.15,10.0,0.0
+10 small banks down 4h together,3-hourly,1,3439.0,0.0,5149.0,0.0,0.0,0.0,6.43,0.0,0.0
+10 small banks down 4h together,3-hourly + guard,1,3439.0,0.0,464.0,0.0,0.0,1250.0,3.24,10.0,0.0
+Very small bank down 12h (about 70 debits),hourly,1,54.0,54.0,162.0,0.0,0.0,0.0,,0.0,0.0
+Very small bank down 12h (about 70 debits),hourly + guard,1,54.0,0.0,63.0,0.0,0.0,54.0,15.74,1.0,0.0
+Very small bank down 12h (about 70 debits),3-hourly,1,54.0,54.0,216.0,0.0,0.0,0.0,,0.0,0.0
+Very small bank down 12h (about 70 debits),3-hourly + guard,1,54.0,0.0,162.0,0.0,0.0,54.0,17.69,1.0,0.0
+"SBI down 4h, other UPI traffic as signal",hourly,1,11814.0,11807.0,35435.0,0.0,0.0,0.0,2.0,0.0,0.0
+"SBI down 4h, other UPI traffic as signal",hourly + guard,1,11814.0,0.0,90.0,0.0,0.0,11810.0,3.42,1.0,0.0
+"SBI down 4h, other UPI traffic as signal",3-hourly,1,11814.0,1.0,17665.0,0.0,0.0,0.0,6.42,0.0,0.0
+"SBI down 4h, other UPI traffic as signal",3-hourly + guard,1,11814.0,0.0,90.0,0.0,0.0,3387.0,3.41,1.0,0.0
+"SBI down 12h, deadline next day (merchant choice)",hourly,1,11814.0,11814.0,35442.0,0.0,0.0,0.0,,0.0,0.0
+"SBI down 12h, deadline next day (merchant choice)",hourly + guard,1,11814.0,0.0,211.0,0.0,0.0,11814.0,15.92,1.0,0.0
+"SBI down 12h, deadline next day (merchant choice)",3-hourly,1,11814.0,11756.0,47197.0,0.0,0.0,0.0,14.51,0.0,0.0
+"SBI down 12h, deadline next day (merchant choice)",3-hourly + guard,1,11814.0,0.0,211.0,0.0,0.0,11791.0,15.92,1.0,0.0
+"SBI down 4h, 500,000 debits, same 5/s limit",hourly,1,117610.0,999.0,71955.0,0.0,0.0,0.0,10.05,0.0,0.0
+"SBI down 4h, 500,000 debits, same 5/s limit",hourly + guard,1,117610.0,949.0,27545.0,17093.0,418.0,12526.0,8.81,1.0,0.0
+"SBI down 4h, 500,000 debits, same 5/s limit",3-hourly,1,117610.0,999.0,71955.0,0.0,0.0,0.0,10.05,0.0,0.0
+"SBI down 4h, 500,000 debits, same 5/s limit",3-hourly + guard,1,117610.0,971.0,52020.0,14435.0,188.0,10531.0,8.39,1.0,0.0
+"No outage, 10% everyday failures, 10 days (false pauses?)",hourly,10,117793.0,123.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"No outage, 10% everyday failures, 10 days (false pauses?)",hourly + guard,10,117793.0,123.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"No outage, 10% everyday failures, 10 days (false pauses?)",3-hourly,10,117793.0,11.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"No outage, 10% everyday failures, 10 days (false pauses?)",3-hourly + guard,10,117793.0,11.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"No outage, normal failures, 10 days",hourly,10,117793.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"No outage, normal failures, 10 days",hourly + guard,10,117793.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"No outage, normal failures, 10 days",3-hourly,10,117793.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"No outage, normal failures, 10 days",3-hourly + guard,10,117793.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 01: SBI from 14:27 for 6.5h,hourly,1,11631.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 01: SBI from 14:27 for 6.5h,hourly + guard,1,11631.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 01: SBI from 14:27 for 6.5h,3-hourly,1,11631.0,0.0,4544.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 01: SBI from 14:27 for 6.5h,3-hourly + guard,1,11631.0,0.0,37.0,0.0,0.0,4461.0,0.0,1.0,0.0
+random 02: SBI from 02:00 for 4.2h,hourly,1,11751.0,11.0,8299.0,0.0,0.0,0.0,1.0,0.0,0.0
+random 02: SBI from 02:00 for 4.2h,hourly + guard,1,11751.0,0.0,65.0,0.0,0.0,2897.0,0.94,1.0,0.0
+random 02: SBI from 02:00 for 4.2h,3-hourly,1,11751.0,0.0,7146.0,0.0,0.0,0.0,3.0,0.0,0.0
+random 02: SBI from 02:00 for 4.2h,3-hourly + guard,1,11751.0,0.0,65.0,0.0,0.0,1946.0,0.94,1.0,0.0
+random 03: India Post PB from 11:07 for 3.3h,hourly,1,2878.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 03: India Post PB from 11:07 for 3.3h,hourly + guard,1,2878.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 03: India Post PB from 11:07 for 3.3h,3-hourly,1,2878.0,0.0,2427.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 03: India Post PB from 11:07 for 3.3h,3-hourly + guard,1,2878.0,0.0,90.0,0.0,0.0,1922.0,0.0,1.0,0.0
+random 04: SBI from 08:19 for 0.7h,hourly,1,11773.0,2.0,2151.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 04: SBI from 08:19 for 0.7h,hourly + guard,1,11773.0,0.0,397.0,0.0,0.0,1736.0,0.0,1.0,0.0
+random 04: SBI from 08:19 for 0.7h,3-hourly,1,11773.0,0.0,2978.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 04: SBI from 08:19 for 0.7h,3-hourly + guard,1,11773.0,0.0,566.0,0.0,0.0,918.0,0.0,1.0,0.0
+random 05: Bank 27 from 07:23 for 5.1h,hourly,1,336.0,1.0,257.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 05: Bank 27 from 07:23 for 5.1h,hourly + guard,1,336.0,0.0,46.0,0.0,0.0,167.0,0.0,1.0,0.0
+random 05: Bank 27 from 07:23 for 5.1h,3-hourly,1,336.0,0.0,256.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 05: Bank 27 from 07:23 for 5.1h,3-hourly + guard,1,336.0,0.0,22.0,0.0,0.0,107.0,0.0,1.0,0.0
+random 06: Bank 17 from 11:52 for 3.8h,hourly,1,364.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 06: Bank 17 from 11:52 for 3.8h,hourly + guard,1,364.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 06: Bank 17 from 11:52 for 3.8h,3-hourly,1,364.0,0.0,210.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 06: Bank 17 from 11:52 for 3.8h,3-hourly + guard,1,364.0,0.0,71.0,0.0,0.0,80.0,0.0,1.0,0.0
+random 07: Bank 11 from 03:54 for 4.9h,hourly,1,330.0,290.0,950.0,0.0,0.0,0.0,2.0,0.0,0.0
+random 07: Bank 11 from 03:54 for 4.9h,hourly + guard,1,330.0,0.0,48.0,0.0,0.0,315.0,3.15,1.0,0.0
+random 07: Bank 11 from 03:54 for 4.9h,3-hourly,1,330.0,0.0,458.0,0.0,0.0,0.0,3.0,0.0,0.0
+random 07: Bank 11 from 03:54 for 4.9h,3-hourly + guard,1,330.0,0.0,47.0,0.0,0.0,89.0,3.27,1.0,0.0
+random 08: SBI from 05:25 for 0.7h,hourly,1,11528.0,0.0,4590.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 08: SBI from 05:25 for 0.7h,hourly + guard,1,11528.0,0.0,736.0,0.0,0.0,1520.0,0.25,1.0,0.0
+random 08: SBI from 05:25 for 0.7h,3-hourly,1,11528.0,0.0,4093.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 08: SBI from 05:25 for 0.7h,3-hourly + guard,1,11528.0,0.0,736.0,0.0,0.0,934.0,0.25,1.0,0.0
+random 09: SBI from 09:14 for 0.6h,hourly,1,11669.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 09: SBI from 09:14 for 0.6h,hourly + guard,1,11669.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 09: SBI from 09:14 for 0.6h,3-hourly,1,11669.0,0.0,2528.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 09: SBI from 09:14 for 0.6h,3-hourly + guard,1,11669.0,0.0,545.0,0.0,0.0,763.0,0.0,1.0,0.0
+random 10: Bank 34 from 11:42 for 2.1h,hourly,1,337.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 10: Bank 34 from 11:42 for 2.1h,hourly + guard,1,337.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 10: Bank 34 from 11:42 for 2.1h,3-hourly,1,337.0,0.0,193.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 10: Bank 34 from 11:42 for 2.1h,3-hourly + guard,1,337.0,0.0,59.0,0.0,0.0,79.0,0.0,1.0,0.0
+random 11: PNB from 00:29 for 4.5h,hourly,1,2940.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 11: PNB from 00:29 for 4.5h,hourly + guard,1,2940.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 11: PNB from 00:29 for 4.5h,3-hourly,1,2940.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 11: PNB from 00:29 for 4.5h,3-hourly + guard,1,2940.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 12: Bank 17 from 08:27 for 4.6h,hourly,1,366.0,0.0,50.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 12: Bank 17 from 08:27 for 4.6h,hourly + guard,1,366.0,0.0,15.0,0.0,0.0,35.0,0.0,1.0,0.0
+random 12: Bank 17 from 08:27 for 4.6h,3-hourly,1,366.0,0.0,487.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 12: Bank 17 from 08:27 for 4.6h,3-hourly + guard,1,366.0,0.0,31.0,0.0,0.0,169.0,0.0,1.0,0.0
+random 13: Union Bank from 11:33 for 2.1h,hourly,1,3137.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 13: Union Bank from 11:33 for 2.1h,hourly + guard,1,3137.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 13: Union Bank from 11:33 for 2.1h,3-hourly,1,3137.0,0.0,1891.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 13: Union Bank from 11:33 for 2.1h,3-hourly + guard,1,3137.0,0.0,70.0,0.0,0.0,1035.0,0.0,1.0,0.0
+random 14: India Post PB from 04:56 for 7.4h,hourly,1,2820.0,2820.0,8460.0,0.0,0.0,0.0,,0.0,0.0
+random 14: India Post PB from 04:56 for 7.4h,hourly + guard,1,2820.0,0.0,120.0,0.0,0.0,2820.0,7.17,1.0,0.0
+random 14: India Post PB from 04:56 for 7.4h,3-hourly,1,2820.0,1.0,5625.0,0.0,0.0,0.0,7.07,0.0,0.0
+random 14: India Post PB from 04:56 for 7.4h,3-hourly + guard,1,2820.0,0.0,2820.0,0.0,0.0,2168.0,7.16,1.0,0.0
+random 15: PNB from 15:38 for 4.7h,hourly,1,2930.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 15: PNB from 15:38 for 4.7h,hourly + guard,1,2930.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 15: PNB from 15:38 for 4.7h,3-hourly,1,2930.0,0.0,1351.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 15: PNB from 15:38 for 4.7h,3-hourly + guard,1,2930.0,0.0,34.0,0.0,0.0,1313.0,0.0,1.0,0.0
+random 16: Airtel PB from 03:10 for 5.2h,hourly,1,2105.0,1427.0,5634.0,0.0,0.0,0.0,2.0,0.0,0.0
+random 16: Airtel PB from 03:10 for 5.2h,hourly + guard,1,2105.0,0.0,82.0,0.0,0.0,1993.0,2.63,1.0,0.0
+random 16: Airtel PB from 03:10 for 5.2h,3-hourly,1,2105.0,0.0,2484.0,0.0,0.0,0.0,3.0,0.0,0.0
+random 16: Airtel PB from 03:10 for 5.2h,3-hourly + guard,1,2105.0,0.0,82.0,0.0,0.0,1476.0,2.67,1.0,0.0
+random 17: Bank 11 from 05:03 for 1.4h,hourly,1,359.0,1.0,335.0,0.0,0.0,0.0,1.0,0.0,0.0
+random 17: Bank 11 from 05:03 for 1.4h,hourly + guard,1,359.0,0.0,26.0,0.0,0.0,128.0,0.68,1.0,0.0
+random 17: Bank 11 from 05:03 for 1.4h,3-hourly,1,359.0,0.0,252.0,0.0,0.0,0.0,3.0,0.0,0.0
+random 17: Bank 11 from 05:03 for 1.4h,3-hourly + guard,1,359.0,0.0,26.0,0.0,0.0,73.0,0.68,1.0,0.0
+random 18: Union Bank from 12:18 for 7.8h,hourly,1,3164.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 18: Union Bank from 12:18 for 7.8h,hourly + guard,1,3164.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 18: Union Bank from 12:18 for 7.8h,3-hourly,1,3164.0,0.0,3846.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 18: Union Bank from 12:18 for 7.8h,3-hourly + guard,1,3164.0,0.0,1930.0,0.0,0.0,1902.0,0.0,1.0,0.0
+random 19: Kotak from 07:12 for 4.3h,hourly,1,2767.0,1.0,2590.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 19: Kotak from 07:12 for 4.3h,hourly + guard,1,2767.0,0.0,318.0,0.0,0.0,1623.0,0.0,1.0,0.0
+random 19: Kotak from 07:12 for 4.3h,3-hourly,1,2767.0,0.0,2141.0,0.0,0.0,0.0,0.0,0.0,0.0
+random 19: Kotak from 07:12 for 4.3h,3-hourly + guard,1,2767.0,0.0,52.0,0.0,0.0,1025.0,0.0,1.0,0.0
+random 20: Bank 38 from 03:14 for 2.8h,hourly,1,339.0,0.0,184.0,0.0,0.0,0.0,1.0,0.0,0.0
+random 20: Bank 38 from 03:14 for 2.8h,hourly + guard,1,339.0,0.0,19.0,0.0,0.0,70.0,0.59,1.0,0.0
+random 20: Bank 38 from 03:14 for 2.8h,3-hourly,1,339.0,0.0,174.0,0.0,0.0,0.0,3.0,0.0,0.0
+random 20: Bank 38 from 03:14 for 2.8h,3-hourly + guard,1,339.0,0.0,19.0,0.0,0.0,44.0,0.59,1.0,0.0
