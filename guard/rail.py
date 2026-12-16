@@ -27,7 +27,7 @@ def u(*key):
 class Rail:
     def __init__(self, outages=None, seed=7, mode='decline', share=1.0, lose=.005, dup=.01, latency=(1, 4), td=None, only=None):
         """outages: {bank: [(start, end)]}. mode during an outage: 'decline' (fast error) or 'timeout' (no answer).
-        only: the fault hits one group, {'merchant': 'M3'} or {'from_attempt': 2}; used to test the AI write-up.
+        only: the fault hits one group, {'merchant': 'M3'} or {'from_attempt': 2}; used to test the AI agent.
         lose: share of normal answers that never arrive (only a status check finds them). dup: share sent twice."""
         self.out, self.seed, self.mode, self.share = outages or {}, seed, mode, share
         self.only, self.merchant_of = only or {}, {}

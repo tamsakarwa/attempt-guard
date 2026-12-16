@@ -2,6 +2,8 @@
 
 Facts have a source. Simulated results say so. What only Razorpay can answer is in [DEPLOYMENT.md, section 8](DEPLOYMENT.md#8-what-only-razorpay-can-answer).
 
+This plan is about the guard. For the AI agent, see the [README](../README.md) and [DEPLOYMENT.md, section 9](DEPLOYMENT.md#9-the-ai-agent-in-production).
+
 ## 1. Is it worth it?
 
 | Question | Answer |
@@ -31,7 +33,7 @@ Peak-time attempts are already queued and spread over the next free slot, and th
 | Step | Starting value |
 |---|---|
 | Pause a bank | Half of at least 20 attempts in 15 minutes failed technically. Small banks: 80% of at least 6 in an hour |
-| Do not pause | One merchant, or only retries, explain the failures. Raise an alert instead |
+| Do not pause | One merchant, or only retries, explain the failures. Raise an alert instead, and the AI agent opens a case |
 | Test | Up to 10 waiting debits after 15 minutes, then every 15-30 minutes. Never a debit's last attempt |
 | Reopen | At most 20% of the test failed technically. Low balance counts as "the bank works" |
 | Release | 5% of normal speed, then 25%, then normal |

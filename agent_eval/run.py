@@ -68,7 +68,7 @@ def build(c, number=1):
 def truth():
     """Each right answer must also be true in the simulated data, judged by the code's own verdict."""
     bad = 0
-    for i, c in enumerate(REPLIES):
+    for i, c in [*enumerate(REPLIES), *((200 + i, c) for i, c in enumerate(HARD))]:
         world, case = build(c, i)
         t0 = at(DAY0, c['claim']) if c['claim'] else case['start']
         v = Checks(world).since(t0, world.t, c['bank'], **c['fails'])

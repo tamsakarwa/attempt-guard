@@ -1,0 +1,6 @@
+kills: {'worker 0': 14, 'worker 1': 13, 'health': 13}   attempts at the bank: 11,955
+bank's books, rule breaks: {'double_debits': 0, 'in_peak': 0, 'over_cap': 0, 'overlapping': 0, 'after_success': 0}
+debits given: 5,000   in our databases: 5,000   never sent: 0
+our final states: {'SUCCEEDED': 2435, 'EXHAUSTED': 2468, 'REVIEW': 45, 'SCHEDULED': 52}
+paid at the bank but not marked paid: 0   marked paid but not paid at the bank: 0
+RESULT: PASS

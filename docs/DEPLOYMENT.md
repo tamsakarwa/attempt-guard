@@ -1,5 +1,7 @@
 # How it scales, how I know, and how I would deploy it
 
+Sections 1 to 8 are about the guard, the plain code that protects the debits. [Section 9](#9-the-ai-agent-in-production) is about the AI agent.
+
 ## The short answer
 
 > **Will it scale?** The decision is made per bank, not per mandate. The guard keeps one hour of counts per bank, split by merchant. It never stores a mandate. The part that grows with volume is recording each attempt safely, and that is designed to split by debit ID. I tested up to four workers on one laptop, not several machines.
@@ -20,7 +22,7 @@ flowchart TD
     B --> R[Result]
     R --> H[Bank health: one small counter set per bank]
     H --> Q
-    H -->|paused or unclear| A[Alert: a person can ask AI for a write-up]
+    H -->|paused or unclear| A[Alert: the AI agent opens a case]
 ```
 
 - **What Razorpay would add:** the bank-health part (`guard/health.py`, about 170 lines) and four rules in their scheduler: hold limit, test batch, slow release, and merchants taking turns. My versions are in `shard.py` and `policy.py`. From the public documents, their scheduler already queues attempts and spreads them over time.
@@ -97,7 +99,7 @@ I ran each setting twice, and the main one (2 workers, 3,000 a second) a third t
 | Result arrives twice, late or out of order | Counted once | Crash tests |
 | Bank says "failed", later "paid" | Remaining retries are cancelled. If another attempt had already gone out, an alert asks for reconciliation or refund | Unit tests |
 | Mandate cancelled while waiting or in flight | No new attempt | Crash tests |
-| Only one merchant, or only retries, fail at a bank | The bank is **not** paused. An alert is raised, and the AI can write up the case | Unit tests; merchant case also tried live |
+| Only one merchant, or only retries, fail at a bank | The bank is **not** paused. An alert is raised, and the AI agent opens a case | Unit tests; merchant case also tried live |
 | Our own status service fails | Banks are not blamed for it, and nothing is retried | Unit test |
 | Low balance | Counts as "bank is working" | Unit tests |
 | Two workers start on the same data | The second one cannot open it | Unit test |
@@ -106,7 +108,7 @@ I ran each setting twice, and the main one (2 workers, 3,000 a second) a third t
 "A person is told" means it is saved in the database and shown on the live page. Sending it to a pager or ticket tool is not built.
 
 **How I tested it.** A mock bank keeps its own books, and every check reads those, not my database. In simulated random days with lost, late and double answers, I stopped and restarted the worker code 4,762 times over 302,340 attempts. **No rule was broken.**
-A separate test hard-kills the real processes while banks go up and down. In the last run: 40 kills, 5,000 debits, 11,934 attempts: **no double debit, no debit lost, and our records matched the bank's books.** In an earlier run, 6 debits had no final answer and were left for a person.
+A separate test hard-kills the real processes while banks go up and down. In the last run: 40 kills, 5,000 debits, 11,955 attempts: **no double debit, no debit lost, and our records matched the bank's books.** 45 debits without a final answer were left for a person ([log](crash_test.txt)).
 
 ## 6. Rollout
 
@@ -140,3 +142,34 @@ A separate test hard-kills the real processes while banks go up and down. In the
 4. Which error codes mean "the customer's bank failed"? The guard depends on this list.
 5. How long does a pre-debit notification stay valid?
 6. Can ordinary UPI payments be used as the health signal? Then pauses could end without spending AutoPay attempts as tests. The service already accepts such a signal.
+
+## 9. The AI agent in production
+
+**Will it scale?** Its work grows with the number of incidents, not with the number of debits. One case takes about 8 AI calls, roughly $0.30 at API list price, whether 100 or 100,000 debits failed.
+
+| On my laptop | In production |
+|---|---|
+| Claude through the Claude Code program | Claude API or Claude Agent SDK, with the same read-only checks as tools |
+| Checks read the live worker databases, without an index on the sending time | A read-only copy of the attempts table, so the agent can never slow down payments |
+| Cases in one JSON file, at most 3 open, the rest wait in line | A database table and a queue |
+| Approve button on a page without login | The existing ticket or chat tool, with named approvers |
+| Replies typed on the page | The support mailbox, matched to the case by ticket number |
+
+| When this goes wrong | What happens |
+|---|---|
+| AI is down, slow or over its limit | The person gets the facts and a plain template message. The guard does not notice |
+| AI decides something the data does not support | Code refuses it and says why. After three refusals, a person takes over |
+| A reply tries to give the agent orders | It can still only lead to one of six steps, and each message needs approval |
+| Payments recover while a message waits for approval | Code checks again at the moment of approval |
+| Nobody answers | The agent looks again every 45 minutes. After four looks, a person is told to call |
+| The agent is switched off | No new cases. Each open case goes to a person at its next step. The guard keeps running |
+
+**Before real use:** replies may contain personal data, so Razorpay must decide what may be sent to an AI provider. The checks themselves send counts, error codes, merchant codes and reference numbers, and no customer data.
+
+| Step | Go on only if |
+|---|---|
+| 1. Replay past incidents with their real replies | No case closed wrongly, no false accusation, and people agree with at least 9 of 10 decisions |
+| 2. Silent drafts on live incidents | Approvers would have sent most drafts with small changes or none |
+| 3. One bank, one team, every message approved | The time from "it is fixed" to a checked answer goes down |
+
+These limits are my starting values, for Razorpay to change before looking at the data.
