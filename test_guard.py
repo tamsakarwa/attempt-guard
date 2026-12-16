@@ -13,7 +13,6 @@ import unittest
 
 from guard import backtest
 from guard.health import BankHealth
-from guard.incident import write_up
 from guard.net import Client
 from guard.policy import DAY, TEMPLATES, Config, at, back, hold_limit, in_peak, next_free
 from guard.rail import Rail, make_debits
@@ -543,54 +542,6 @@ class FoundAgain(Found):
 
 for _name in [n for n in vars(Found) if n.startswith('test_')]:            # run the first review's tests once only
     setattr(FoundAgain, _name, None)
-
-
-class WriteUp(unittest.TestCase):
-    """The AI draft is checked by code before a person sees it as ready."""
-    FACTS = dict(by_merchant={'merchant M1': '1 of 20 failed technically', 'merchant M3': '30 of 30 failed technically'}, bank='SBI',
-                 time_window='06:00 to 06:45 IST', this_bank='31 of 50 failed technically', other_banks_same_time='2 of 400 failed technically',
-                 failed_attempt_references=['d0000001/1 (M3)'])
-
-    def draft(self, owner, message):
-        return dict(owner=owner, why='', check_next='', subject='', message=message)
-
-    def run_with(self, *answers):
-        left = list(answers)
-
-        class Fake:
-            def complete(self, system, user, schema):
-                if not left:
-                    raise RuntimeError('plan limit')
-                return left.pop(0), {}
-        return write_up(self.FACTS, Fake())
-
-    def test_invented_figure_is_caught(self):
-        d = self.draft('bank', 'We saw 77 failures')
-        self.assertEqual(self.run_with(d, d)['problems'], ['77'])
-
-    def test_second_try_can_fix_it(self):
-        self.assertEqual(self.run_with(self.draft('bank', '77 failures'), self.draft('bank', '31 of 50 failed'))['problems'], [])
-
-    def test_wrong_pairs_percentages_and_number_words_are_caught(self):
-        for text in ('50 of 30 failed', '31% failed', 'ninety failed'):
-            d = self.draft('bank', text)
-            self.assertTrue(self.run_with(d, d)['problems'], text)
-
-    def test_merchant_sees_only_its_own_figures(self):
-        d = self.draft('merchant', 'm3: 30 of 30 failed. Overall 31 of 50 failed')
-        self.assertTrue(self.run_with(d, d)['problems'])
-        d = self.draft('merchant', 'm1 fails')
-        self.assertTrue(self.run_with(d, d)['problems'])
-
-    def test_other_merchant_must_not_be_named(self):
-        d = self.draft('merchant', 'M3 fails, M1 is fine')
-        self.assertEqual(self.run_with(d, d)['problems'], ['names merchant M1'])
-        self.assertEqual(self.run_with(self.draft('merchant', 'M3 fails, others are fine'))['problems'], [])
-
-    def test_without_ai_people_still_get_the_facts(self):
-        r = self.run_with()
-        self.assertEqual(r['by'], 'template')
-        self.assertIn('31 of 50', r['message'])
 
 
 class Breaker(unittest.TestCase):

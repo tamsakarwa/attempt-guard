@@ -17,7 +17,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from .ai import Claude
-from .incident import facts, write_up
+from .desk import Desk
 from .net import Client, Clock, serve
 from .policy import TEMPLATES, hm
 from .procs import shard_of
@@ -36,8 +36,8 @@ class Service:
         r = json.load(open(path, encoding='utf-8'))
         self.n, self.port = r['shards'], r['port']
         self.clock = Clock(r['t0'], r['wall0'], r['speed'])
-        self.local, self.pool = threading.local(), ThreadPoolExecutor(self.n)
-        self.procs, self.stopping = {}, False
+        self.local, self.pool, self.readers = threading.local(), ThreadPoolExecutor(self.n), ThreadPoolExecutor(self.n)
+        self.procs, self.stopping, self.desk = {}, False, None
         for name in ['bank', 'health'] + [f'worker {i}' for i in range(self.n)]:
             self._start(name)
         self._wait()
@@ -99,15 +99,38 @@ class Service:
                 raise ValueError(g['error'])
         return dict(ok=True, new=sum(got))
 
-    def case(self, bank):
-        """Collect the facts about this bank from all shards and let the AI write them up. Nothing is sent to anyone."""
-        log = [e for e in self.call(1, '/view')['log'] if e['bank'] == bank]
-        bad = [e for e in log if e['state'] in ('OPEN', 'WATCH')]
-        now = self.clock.now()
-        t0 = max(now - 10_800, bad[-1]['at'] - 900) if bad else now - 3600
-        parts = [self.call(10 + i, '/case', [bank, t0, now]) for i in range(self.n)]
-        f = facts(bank, parts, t0, now, '; '.join(f"{e['time']} {e['state']}: {e['why']}" for e in log[-5:]))
-        return dict(write_up(f, Claude()), facts=f)
+    # -- what the AI agent may read (see checks.py) -------------------------------------------------------------
+    def now(self):
+        return self.clock.now()
+
+    def ask(self, spec):
+        got = list(self.readers.map(lambda i: self.call(10 + i, '/case', spec), range(self.n)))       # own threads: never in the way of /debits
+        for g in got:
+            if isinstance(g, dict):
+                raise ValueError(g['error'])
+        return got
+
+    def log(self, bank):
+        return [e for e in self.call(1, '/view')['log'] if e['bank'] == bank]
+
+    def state(self, bank):
+        """None = the guard does not answer, so nobody can say whether this bank is held."""
+        try:
+            return self.call(1, '/view')['banks'].get(bank, ['CLOSED'])[0]
+        except OSError:
+            return None
+
+    def start_agent(self, ai):
+        self.desk = Desk(self.folder, self, ai, self.note)
+
+        def watch():
+            while not self.stopping:
+                time.sleep(1)
+                try:
+                    self.desk.look(self.call(1, '/view')['log'], self.now())
+                except OSError:                                         # the guard is restarting
+                    pass
+        threading.Thread(target=watch, daemon=True).start()
 
     def stop_debit(self, d):
         return self.call(10 + shard_of(d, self.n), '/stop', d)
@@ -134,6 +157,7 @@ class Service:
             except OSError:
                 pass
         out['log'] = sorted(self.notes[-30:] + (out['health'] or {}).get('log', []), key=lambda e: -e['at'])[:25]
+        out['cases'], out['agent'] = ([c for c in self.desk.cases if c['status'] not in ('CLOSED',)][-12:] + [c for c in self.desk.cases if c['status'] == 'CLOSED'][-4:], self.desk.on()) if self.desk else ([], False)
         return out
 
 
@@ -147,15 +171,17 @@ def main():
     ap.add_argument('--folder', default=None, help='where the databases live (default: a new temporary folder)')
     ap.add_argument('--shards', type=int, default=2)
     ap.add_argument('--port', type=int, default=8400)
-    ap.add_argument('--speed', type=float, default=1.0)
+    ap.add_argument('--speed', type=float, default=0, help='how fast the clock runs (demo: 60)')
     ap.add_argument('--demo', action='store_true')
     a = ap.parse_args()
     folder = a.folder or tempfile.mkdtemp(prefix='attempt_guard_')
     from .sim import DAY0
     t0 = DAY0 + 4 * 3600 + 58 * 60 if a.demo else None
-    s = Service(folder, a.shards, a.port, 60.0 if a.demo else a.speed, t0)
+    s = Service(folder, a.shards, a.port, a.speed or (60.0 if a.demo else 1.0), t0)
+    s.start_agent(Claude())
     kill = lambda name: s.kill(name) if name in s.procs and name != 'bank' else None
-    srv = serve(a.port, {'/debits': s.add, '/stop': s.stop_debit, '/guard': s.guard, '/view': lambda _: s.view(), '/case': s.case, '/kill': kill,
+    srv = serve(a.port, {'/debits': s.add, '/stop': s.stop_debit, '/guard': s.guard, '/view': lambda _: s.view(), '/agent': s.desk.switch, '/approve': s.desk.approve,
+                         '/reject': lambda b: s.desk.reject(*b), '/reply': lambda b: s.desk.reply(*b), '/done': s.desk.done, '/kill': kill,
                          '/outage': lambda b: (s.note(f"test: {', '.join(b['banks'])} " + ('works again' if not b['hours'] else f"now fails for {b['only']} only" if b.get('only') else 'goes down')),
                                                s.call(2, '/outage', b))[1]}, {'/': page})
     threading.Thread(target=srv.serve_forever, daemon=True).start()

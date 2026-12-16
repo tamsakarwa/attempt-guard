@@ -15,8 +15,8 @@ import threading
 import time
 from zlib import crc32
 
+from .checks import on_shard
 from .health import BankHealth
-from .incident import collect
 from .net import Client, Clock, serve
 from .policy import Config
 from .rail import Rail
@@ -87,7 +87,10 @@ def worker(i, folder):
             elif kind == 'stop':
                 box.append(shard.stop(body))
             elif kind == 'case':
-                box.append(collect(shard.db, *body))
+                try:
+                    box.append(on_shard(shard.db, body))
+                except Exception as e:
+                    box.append(dict(error=str(e)))
             elif kind == 'guard':
                 shard.guard = not os.path.exists(off)
                 box.append(shard.guard)
