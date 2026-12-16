@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Attempt Guard</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#15202b;--mute:#5b6875;--line:#dfe4ea;--ok:#12715b;--bad:#b3261e;--warn:#8a5a00;--blue:#1f4fd1}
+@media(prefers-color-scheme:dark){:root{--bg:#11161c;--card:#1a212a;--ink:#e8edf2;--mute:#9aa7b4;--line:#2c3641;--ok:#5fd0b0;--bad:#ff8a80;--warn:#f0b849;--blue:#8fb0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:20px}h1{font-size:22px;margin:0}h2{font-size:15px;margin:0 0 10px}
+header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px}.clock{font-size:22px;font-variant-numeric:tabular-nums}
+.mute{color:var(--mute);font-size:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.n{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+button{font:inherit;padding:7px 12px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}button:hover{border-color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);font-size:15px}th{color:var(--mute);font-weight:500}
+.OPEN,.bad{color:var(--bad);font-weight:600}.RAMP,.WATCH{color:var(--warn);font-weight:600}.CLOSED,.ok{color:var(--ok)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style><main>
+<header><div><h1>Attempt Guard</h1><div class="mute">Made-up debits and a mock bank. The service, its databases and its processes are real.</div></div><div class="clock" id="clock">--:--</div></header>
+<div class="card tiles" id="tiles"></div>
+<div class="card"><h2>Try to break it</h2>
+<button onclick="go('/outage',{banks:['SBI'],hours:3})">SBI goes down (3 h)</button>
+<button onclick="go('/outage',{banks:['SBI'],hours:3,mode:'timeout'})">SBI stops answering (3 h)</button>
+<button onclick="go('/outage',{banks:['SBI'],hours:0})">SBI is back</button>
+<button onclick="go('/outage',{banks:['SBI'],hours:3,only:{merchant:'M3'}})">Only merchant M3 fails at SBI</button>
+<button onclick="go('/outage',{banks:['SBI'],hours:3,only:{from_attempt:2}})">Only retries fail at SBI</button>
+<button onclick="go('/kill','worker 0')">Kill a worker</button>
+<button onclick="go('/kill','health')">Kill the guard</button>
+<button onclick="go('/guard',false)">Switch guard off</button>
+<button onclick="go('/guard',true)">Switch guard on</button></div>
+<div class="two"><div class="card"><h2>Banks with recent attempts</h2><table id="banks"></table></div>
+<div class="card"><h2>What happened</h2><table id="log"></table></div></div>
+<div class="card"><h2>Debits that need a person (latest)</h2><table id="people"></table></div>
+<div class="card"><h2>AI write-up, for a person to check and send</h2><button id="ai" onclick="caseFor('SBI')">Write up SBI</button>
+<div id="case" class="mute">The AI gets the facts from the service's records. It decides who probably has to act and drafts the message. It cannot touch a debit.</div></div></main>
+<script>
+const $=i=>document.getElementById(i),f=n=>n==null?'–':n.toLocaleString('en-IN'),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const word={WATCH:'Look at this:',OPEN:'Paused',RAMP:'Restarting slowly',CLOSED:'Normal'};
+async function post(p,b){const r=await fetch(p,{method:'POST',body:JSON.stringify(b??null)});return r.json()}
+async function go(p,b){await post(p,b);tick()}
+const tile=(l,v,c='')=>`<div><div class="n ${c}">${v}</div><div class="mute">${l}</div></div>`;
+async function tick(){let v;try{v=await post('/view')}catch{$('clock').textContent='service not reachable';return}
+$('clock').textContent=v.time+' IST';const s={},w={};
+for(const x of v.shards)if(x){for(const[k,n]of Object.entries(x.states||{}))s[k]=(s[k]||0)+n;for(const[k,n]of Object.entries(x.waiting))w[k]=(w[k]||0)+n}
+const b=v.bank,br=b?Object.values(b.violations).reduce((a,c)=>a+c,0):null,total=Object.values(s).reduce((a,c)=>a+c,0);
+$('tiles').innerHTML=tile('debits today',f(total))+tile('paid',f(s.SUCCEEDED||0))+tile('waiting for a bank',f(Object.values(w).reduce((a,c)=>a+c,0)))+tile('need a person',f(v.shards.reduce((a,x)=>a+(x?.people?.count||0),0)))+tile('attempts sent',f(b?.attempts))+
+tile('attempts spent on a bank that was down',f(b?.on_down_bank))+tile("rule breaks in the bank's own books",f(br),br?'bad':'ok');
+const rows=Object.entries(v.health?.banks||{}).map(([k,x])=>[k,...x,w[k]||0]).sort((a,c)=>(c[1]!='CLOSED')-(a[1]!='CLOSED')||(c[2]+c[3])-(a[2]+a[3])).slice(0,10);
+$('banks').innerHTML='<tr><th>Bank</th><th>Guard</th><th>Failed / bank worked, last hour</th><th>Waiting</th></tr>'+(v.health?rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="${r[1]}">${word[r[1]]}</td><td>${r[2]} / ${r[3]}</td><td>${f(r[4])}</td></tr>`).join(''):'<tr><td colspan=4 class="bad">Guard is down: debits follow the normal schedule</td></tr>');
+const ppl=v.shards.flatMap(x=>x?.people?.last||[]).sort((a,c)=>c[0]-a[0]).slice(0,5);
+$('people').innerHTML=ppl.map(p=>`<tr><td>${esc(p[1])}</td><td>${esc(p[2])}</td></tr>`).join('')||'<tr><td class="mute">Nobody needed</td></tr>';
+$('log').innerHTML=v.log.slice(0,14).map(e=>`<tr><td class="mute">${e.time}</td><td>${e.bank=='service'?'':esc(e.bank)+': '}<span class="${e.state}">${word[e.state]||''}</span> ${esc(e.why)}</td></tr>`).join('')||'<tr><td class="mute">Nothing yet</td></tr>'}
+async function caseFor(b){$('ai').disabled=true;$('case').textContent='Writing… (about 20 seconds)';try{const c=await post('/case',b);if(c.error&&!c.owner)throw c.error;
+$('case').className='';$('case').innerHTML=`<p><b>Who probably has to act: ${esc(c.owner)}</b> (written by: ${esc(c.by)})</p><p>${esc(c.why)}</p>${c.problems.length?`<p class="bad">Do not send yet. Not supported by the facts: ${esc(c.problems.join(', '))}</p>`:'<p class="ok">Every figure in the draft was found in the records.</p>'}<p><b>${esc(c.subject)}</b></p><p style="white-space:pre-wrap">${esc(c.message)}</p><p class="mute">Check next: ${esc(c.check_next)}</p>`}
+catch(e){$('case').textContent='Could not write it up: '+e}$('ai').disabled=false}
+setInterval(tick,700);tick()
+</script></html>

@@ -1,0 +1,7 @@
+data/
+__pycache__/
+.venv/
+results/
+results_*.log
+private/
+.claude/
