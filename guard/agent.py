@@ -72,7 +72,7 @@ ANSWER = obj(['do'], do=dict(type='string', enum=['check', 'decide']), checks=di
 def open_case(number, bank, alert, now, start=None):
     """Everything about a case is in this one dict. It is saved after every change, so a restart loses nothing."""
     return dict(id=f'case-{number}', bank=bank, opened=now, start=start or now - 900, status='WORKING', turns=0, nudges=0, to=None, draft=None,
-                refs={}, checks={}, calls=0, wake_at=None, refused=[], events=[dict(at=now, who='guard', text=alert)])
+                refs={}, checks={}, calls=0, usd=0.0, wake_at=None, refused=[], events=[dict(at=now, who='guard', text=alert)])
 
 
 def day(t):
@@ -247,7 +247,8 @@ def turn(case, ai, source, save=lambda: None):
         ask = 'CASE FILE\n' + json.dumps(view(case, now), indent=1, ensure_ascii=False) + ('\n\nNo more checks in this turn. Decide now.' if last else '')
         case['calls'] += 1
         rounds += 1
-        a, _ = ai.complete(SYSTEM, ask, ANSWER)
+        a, meta = ai.complete(SYSTEM, ask, ANSWER)
+        case['usd'] += meta.get('usd', 0.0)
         if a['do'] == 'check' and a.get('checks') and not last:
             for c in a['checks'][:4]:
                 row = dict(at=now, asked={k: v for k, v in c.items() if v and k != 'reason'}, reason=c['reason'])

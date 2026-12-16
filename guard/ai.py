@@ -1,6 +1,7 @@
-"""Calls Claude through the Claude Code program on this computer (the user's own plan, no API key). No tools, JSON answers only.
+"""Calls Claude through the Claude Code program on this computer (the user's own plan, no API key). JSON answers only.
 
-In production this is one API call with the same system prompt and schema.
+Claude gets no tools of its own here: it can only name a check, and our code runs it. In production this is the Claude API or the
+Claude Agent SDK, with the checks as tools.
 """
 import glob
 import json
@@ -27,4 +28,4 @@ class Claude:
         j = json.loads(r.stdout)
         if j.get('is_error') or not j.get('structured_output'):
             raise RuntimeError(str(j.get('result'))[:200])
-        return j['structured_output'], {}
+        return j['structured_output'], dict(usd=j.get('total_cost_usd') or 0.0)       # what this call would cost at API list price

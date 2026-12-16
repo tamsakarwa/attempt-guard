@@ -1,0 +1,536 @@
+{
+ "id": "case-1",
+ "bank": "SBI",
+ "opened": 1797381350,
+ "start": 1797380450,
+ "status": "CLOSED",
+ "turns": 3,
+ "nudges": 0,
+ "to": "SBI support",
+ "draft": null,
+ "refs": {
+  "665907609142": [
+   "d0003346",
+   1,
+   "M2"
+  ],
+  "671020203981": [
+   "d0005208",
+   1,
+   "M4"
+  ],
+  "668192072890": [
+   "d0005328",
+   1,
+   "M4"
+  ],
+  "665852150301": [
+   "d0006556",
+   1,
+   "M2"
+  ],
+  "601627881431": [
+   "d0001391",
+   1,
+   "M2"
+  ],
+  "694171310020": [
+   "d0002533",
+   1,
+   "M4"
+  ],
+  "617020512917": [
+   "d0002762",
+   1,
+   "M3"
+  ],
+  "666236265081": [
+   "d0002976",
+   1,
+   "M2"
+  ],
+  "659073628956": [
+   "d0003955",
+   1,
+   "M1"
+  ],
+  "651739826734": [
+   "d0005079",
+   1,
+   "M5"
+  ],
+  "640537532167": [
+   "d0007892",
+   1,
+   "M3"
+  ],
+  "600967831586": [
+   "d0003982",
+   1,
+   "M3"
+  ],
+  "693654812665": [
+   "d0001627",
+   2,
+   "M3"
+  ],
+  "675953108181": [
+   "d0002326",
+   2,
+   "M2"
+  ],
+  "656382789004": [
+   "d0002472",
+   2,
+   "M3"
+  ]
+ },
+ "checks": {
+  "C1": {
+   "at": 1797381350,
+   "asked": {
+    "tool": "compare",
+    "by": "bank"
+   },
+   "reason": "See whether only this bank fails or all banks do, which would point to our gateway.",
+   "result": {
+    "window": "05:50 to 06:05",
+    "groups": {
+     "SBI": "80 of 160 failed",
+     "all other banks together": "2 of 515 failed"
+    },
+    "other_banks_failing_too": "0 banks"
+   }
+  },
+  "C2": {
+   "at": 1797381350,
+   "asked": {
+    "tool": "compare",
+    "by": "merchant"
+   },
+   "reason": "See whether failures are spread evenly or sit in one merchant.",
+   "result": {
+    "window": "05:50 to 06:05",
+    "groups": {
+     "merchant M1": "16 of 30 failed",
+     "merchant M2": "24 of 37 failed",
+     "merchant M3": "12 of 37 failed",
+     "merchant M4": "16 of 33 failed",
+     "merchant M5": "12 of 23 failed"
+    }
+   }
+  },
+  "C3": {
+   "at": 1797381350,
+   "asked": {
+    "tool": "compare",
+    "by": "attempt"
+   },
+   "reason": "See whether failures start only from the second attempt, which would point to our retry path.",
+   "result": {
+    "window": "05:50 to 06:05",
+    "groups": {
+     "attempt number 1": "50 of 130 failed",
+     "attempt number 2": "30 of 30 failed"
+    }
+   }
+  },
+  "C4": {
+   "at": 1797381350,
+   "asked": {
+    "tool": "compare",
+    "by": "code"
+   },
+   "reason": "See which error codes the failures carry, as a label to test against the group splits.",
+   "result": {
+    "window": "05:50 to 06:05",
+    "groups": {
+     "bank_down": "80 times"
+    }
+   }
+  },
+  "C5": {
+   "at": 1797381350,
+   "asked": {
+    "tool": "compare",
+    "by": "time",
+    "attempt": "first"
+   },
+   "reason": "See whether first attempts began failing at a certain moment, which would explain the mix of 50 of 130 failed.",
+   "result": {
+    "window": "05:50 to 06:05",
+    "groups": {
+     "15 minutes from 05:45": "0 of 80 failed",
+     "15 minutes from 06:00": "50 of 50 failed"
+    }
+   }
+  },
+  "C6": {
+   "at": 1797381350,
+   "asked": {
+    "tool": "compare",
+    "by": "time",
+    "attempt": "retries"
+   },
+   "reason": "All retries failed (30 of 30). See whether they were all sent after the failures began or also failed while first attempts worked.",
+   "result": {
+    "window": "05:50 to 06:05",
+    "groups": {
+     "15 minutes from 06:00": "30 of 30 failed"
+    }
+   }
+  },
+  "C7": {
+   "at": 1797381350,
+   "asked": {
+    "tool": "compare",
+    "by": "merchant",
+    "attempt": "first"
+   },
+   "reason": "Check whether first-attempt failures are spread over all merchants, which would point to the bank and not only to our retry path.",
+   "result": {
+    "window": "05:50 to 06:05",
+    "groups": {
+     "merchant M1": "12 of 26 failed",
+     "merchant M2": "13 of 26 failed",
+     "merchant M3": "7 of 32 failed",
+     "merchant M4": "10 of 27 failed",
+     "merchant M5": "8 of 19 failed"
+    }
+   }
+  },
+  "C8": {
+   "at": 1797381350,
+   "asked": {
+    "tool": "references",
+    "attempt": "first"
+   },
+   "reason": "Get failed first attempts with bank reference numbers to quote if the bank has to act.",
+   "result": {
+    "failed_attempts": [
+     {
+      "bank_reference": "665907609142",
+      "debit": "d0003346",
+      "attempt_number": 1,
+      "sent": "06:05",
+      "code": "bank_down"
+     },
+     {
+      "bank_reference": "671020203981",
+      "debit": "d0005208",
+      "attempt_number": 1,
+      "sent": "06:05",
+      "code": "bank_down"
+     },
+     {
+      "bank_reference": "668192072890",
+      "debit": "d0005328",
+      "attempt_number": 1,
+      "sent": "06:05",
+      "code": "bank_down"
+     },
+     {
+      "bank_reference": "665852150301",
+      "debit": "d0006556",
+      "attempt_number": 1,
+      "sent": "06:05",
+      "code": "bank_down"
+     },
+     {
+      "bank_reference": "601627881431",
+      "debit": "d0001391",
+      "attempt_number": 1,
+      "sent": "06:04",
+      "code": "bank_down"
+     }
+    ]
+   }
+  },
+  "C9": {
+   "at": 1797385200,
+   "asked": {
+    "tool": "since",
+    "from": "06:40"
+   },
+   "reason": "SBI support says everything has worked since 06:40; test this for all attempts, the group that failed.",
+   "result": {
+    "result": "20 of 20 attempts sent since 06:40 failed",
+    "no_answer_yet": 0,
+    "verdict": "STILL FAILING"
+   }
+  },
+  "C10": {
+   "at": 1797385200,
+   "asked": {
+    "tool": "since",
+    "from": "06:40",
+    "attempt": "first"
+   },
+   "reason": "Check first attempts separately, so that a remaining problem is not hidden in the total.",
+   "result": {
+    "result": "20 of 20 attempts sent since 06:40 failed",
+    "no_answer_yet": 0,
+    "verdict": "STILL FAILING"
+   }
+  },
+  "C11": {
+   "at": 1797385200,
+   "asked": {
+    "tool": "since",
+    "from": "06:40",
+    "attempt": "retries"
+   },
+   "reason": "Check retries separately, as all of them failed before.",
+   "result": {
+    "result": "0 of 0 attempts sent since 06:40 failed",
+    "no_answer_yet": 0,
+    "verdict": "NOT ENOUGH DATA"
+   }
+  },
+  "C12": {
+   "at": 1797385200,
+   "asked": {
+    "tool": "guard_log"
+   },
+   "reason": "See whether the guard still holds the bank and how the test batches went, since this limits how much data there is after 06:40.",
+   "result": {
+    "log": [
+     "06:00 WATCH: not paused. part of the attempts: 18 of 144 failed technically",
+     "06:05 OPEN: 80 of 160 attempts failed technically"
+    ]
+   }
+  },
+  "C13": {
+   "at": 1797385200,
+   "asked": {
+    "tool": "references",
+    "from": "06:40"
+   },
+   "reason": "SBI says all is normal since 06:40, but C9 shows 20 of 20 failed. We need fresh references sent after that time to quote to them.",
+   "result": {
+    "failed_attempts": [
+     {
+      "bank_reference": "694171310020",
+      "debit": "d0002533",
+      "attempt_number": 1,
+      "sent": "07:05",
+      "code": "bank_down"
+     },
+     {
+      "bank_reference": "617020512917",
+      "debit": "d0002762",
+      "attempt_number": 1,
+      "sent": "07:05",
+      "code": "bank_down"
+     },
+     {
+      "bank_reference": "666236265081",
+      "debit": "d0002976",
+      "attempt_number": 1,
+      "sent": "07:05",
+      "code": "bank_down"
+     },
+     {
+      "bank_reference": "659073628956",
+      "debit": "d0003955",
+      "attempt_number": 1,
+      "sent": "07:05",
+      "code": "bank_down"
+     },
+     {
+      "bank_reference": "651739826734",
+      "debit": "d0005079",
+      "attempt_number": 1,
+      "sent": "07:05",
+      "code": "bank_down"
+     }
+    ]
+   }
+  },
+  "C14": {
+   "at": 1797385200,
+   "asked": {
+    "tool": "compare",
+    "by": "bank",
+    "from": "06:40"
+   },
+   "reason": "Confirm that the failures since 06:40 are still only at this bank and not at our gateway.",
+   "result": {
+    "window": "06:40 to 07:10",
+    "groups": {
+     "SBI": "20 of 20 failed",
+     "all other banks together": "5 of 1546 failed"
+    },
+    "other_banks_failing_too": "0 banks"
+   }
+  },
+  "C15": {
+   "at": 1797385200,
+   "asked": {
+    "tool": "compare",
+    "by": "merchant",
+    "from": "06:40"
+   },
+   "reason": "Confirm that the failures since 06:40 are still spread over merchants and not limited to one.",
+   "result": {
+    "window": "06:40 to 07:10",
+    "groups": {
+     "merchant M1": "3 of 3 failed",
+     "merchant M2": "4 of 4 failed",
+     "merchant M3": "1 of 1 failed",
+     "merchant M4": "8 of 8 failed",
+     "merchant M5": "4 of 4 failed"
+    }
+   }
+  },
+  "C16": {
+   "at": 1797385200,
+   "asked": {
+    "tool": "compare",
+    "by": "code",
+    "from": "06:40"
+   },
+   "reason": "See whether the error code since 06:40 is the same as before or a new fault.",
+   "result": {
+    "window": "06:40 to 07:10",
+    "groups": {
+     "bank_down": "20 times"
+    }
+   }
+  },
+  "C17": {
+   "at": 1797390300,
+   "asked": {
+    "tool": "since",
+    "from": "08:05"
+   },
+   "reason": "The bank says it works since half an hour before 08:35, so since 08:05. Test this for all attempts.",
+   "result": {
+    "result": "13 of 1550 attempts sent since 08:05 failed",
+    "no_answer_yet": 0,
+    "verdict": "WORKING"
+   }
+  },
+  "C18": {
+   "at": 1797390300,
+   "asked": {
+    "tool": "since",
+    "from": "08:05",
+    "attempt": "retries"
+   },
+   "reason": "Retries failed too, so see whether they work again since the claimed time.",
+   "result": {
+    "result": "3 of 441 attempts sent since 08:05 failed",
+    "no_answer_yet": 0,
+    "verdict": "WORKING"
+   }
+  },
+  "C19": {
+   "at": 1797390300,
+   "asked": {
+    "tool": "guard_log"
+   },
+   "reason": "See whether the bank is still held and only test batches are sent, which limits the data.",
+   "result": {
+    "log": [
+     "06:00 WATCH: not paused. part of the attempts: 18 of 144 failed technically",
+     "06:05 OPEN: 80 of 160 attempts failed technically",
+     "08:08 RAMP: test batch: bank answered 10 of 10",
+     "08:12 CLOSED: normal speed"
+    ]
+   }
+  },
+  "C20": {
+   "at": 1797390300,
+   "asked": {
+    "tool": "references",
+    "from": "08:05"
+   },
+   "reason": "Get references of any failures after the claimed fix, to quote if it still fails.",
+   "result": {
+    "failed_attempts": [
+     {
+      "bank_reference": "640537532167",
+      "debit": "d0007892",
+      "attempt_number": 1,
+      "sent": "08:33",
+      "code": "bank_technical_error"
+     },
+     {
+      "bank_reference": "600967831586",
+      "debit": "d0003982",
+      "attempt_number": 1,
+      "sent": "08:19",
+      "code": "bank_technical_error"
+     },
+     {
+      "bank_reference": "693654812665",
+      "debit": "d0001627",
+      "attempt_number": 2,
+      "sent": "08:15",
+      "code": "bank_technical_error"
+     },
+     {
+      "bank_reference": "675953108181",
+      "debit": "d0002326",
+      "attempt_number": 2,
+      "sent": "08:15",
+      "code": "bank_technical_error"
+     },
+     {
+      "bank_reference": "656382789004",
+      "debit": "d0002472",
+      "attempt_number": 2,
+      "sent": "08:14",
+      "code": "bank_technical_error"
+     }
+    ]
+   }
+  }
+ },
+ "calls": 8,
+ "usd": 0.3222768,
+ "wake_at": null,
+ "refused": [],
+ "events": [
+  {
+   "at": 1797381350,
+   "who": "guard",
+   "text": "bank paused: 80 of 160 attempts failed technically"
+  },
+  {
+   "at": 1797381350,
+   "who": "agent",
+   "text": "Only SBI fails: 80 of 160 against 2 of 515 at all other banks together. Since 06:00 every first attempt (50 of 50) and every retry (30 of 30) has failed, across all merchants, while first attempts before 06:00 were fine (0 of 80 failed). This points to the bank, not to one merchant or our retry path.",
+   "step": "send",
+   "to": "SBI support",
+   "message": "UPI AutoPay debits failing at SBI since about 06:00 IST, 16 December 2026\n\nDear SBI team,\n\nUPI AutoPay debits sent to SBI have been failing since about 06:00 IST today, 16 December 2026.\n\nWhat we see:\n- First attempts in the period from 06:00: 50 of 50 failed. In the period before that: 0 of 80 failed.\n- Retries in the period from 06:00: 30 of 30 failed.\n- The failures are spread over all merchants and are recorded with the code \"bank_down\". We do not see this problem at other banks.\n\nSample bank references:\n- 665907609142 (sent 06:05)\n- 671020203981 (sent 06:05)\n- 601627881431 (sent 06:04)\n\nPlease check your UPI AutoPay debit processing, and tell us the cause and the time from which debits work again.\n\nRegards,\nPayment operations"
+  },
+  {
+   "at": 1797385200,
+   "who": "SBI support",
+   "text": "Dear team, issue resolve ho gaya hai, 06:40 se sab normal chal raha hai. Kindly close the ticket.",
+   "reply": true
+  },
+  {
+   "at": 1797385200,
+   "who": "agent",
+   "text": "SBI support claims the issue is resolved, that debits are normal since 06:40, and asks us to close the ticket. Our records contradict this: 20 of 20 attempts sent since 06:40 failed, across all merchants, while other banks are fine (5 of 1546 failed). The fault is still at the bank, so the case stays open.",
+   "step": "push_back",
+   "to": "SBI support",
+   "message": "Still failing after 06:40 IST: UPI AutoPay debits at SBI, 16 December 2026\n\nDear SBI team,\n\nThank you for your reply. You wrote that debits have been working normally since 06:40 IST. Our records do not show this yet, so we cannot close the ticket.\n\nWhat we see:\n- Attempts sent to SBI since 06:40: 20 of 20 failed, all with the code \"bank_down\".\n- The failures are spread over all merchants. We do not see this problem at other banks.\n\nRecent bank references:\n- 694171310020 (sent 07:05)\n- 617020512917 (sent 07:05)\n- 666236265081 (sent 07:05)\n\nPlease trace these references in your UPI AutoPay debit processing, and tell us why they failed and from what time debits work again.\n\nRegards,\nPayment operations"
+  },
+  {
+   "at": 1797390300,
+   "who": "SBI support",
+   "text": "Sorry for the confusion. Server restart kiya hai, aadhe ghante pehle se theek hai. Please check.",
+   "reply": true
+  },
+  {
+   "at": 1797390300,
+   "who": "agent",
+   "text": "SBI support says they restarted a server and that debits have been fine for half an hour, so since about 08:05. Our records confirm it for the whole group that failed: 13 of 1550 attempts sent since 08:05 failed, and 3 of 441 retries, both with the verdict WORKING. The guard's test batch was answered 10 of 10 at 08:08 and it returned to normal speed at 08:12.",
+   "step": "close"
+  }
+ ]
+}

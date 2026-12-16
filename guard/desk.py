@@ -129,7 +129,7 @@ class Desk:
             if live['status'] != 'WORKING':                             # a person ended the case meanwhile
                 return
             if any(e.get('reply') for e in news):                       # a reply came while the agent was thinking: think again
-                live.update({k: c[k] for k in ('checks', 'refs', 'calls', 'turns', 'nudges', 'refused')})
+                live.update({k: c[k] for k in ('checks', 'refs', 'calls', 'usd', 'turns', 'nudges', 'refused')})
                 self.wake(live)
             else:
                 c['events'] = c['events'][:before] + news + c['events'][before:]
