@@ -1,0 +1,23 @@
+{
+ "model": "pro:opus",
+ "effort": "medium",
+ "frozen_at": "2026-12-13 09:43",
+ "dev": {
+  "opus": {
+   "templates_right": 11,
+   "action_acc": 0.7619047619047619,
+   "reply_acc": 0.8888888888888888,
+   "cost": 0.0,
+   "api_equiv": 3.526868199999999,
+   "fallbacks": 0,
+   "minutes": 36.1
+  }
+ },
+ "hashes": {
+  "agent.py": "d01207d582f649f722ac93019ef1bd2d3c299aea74fd803182877dffbbf674c8",
+  "onecall.py": "fae93097b154afdef879d7f5c94b6b2dbe7f9707412466ef1c7621935f80c42a",
+  "incidents.csv": "8fcc17fa16762041d928f961a1869fe0893b3fc057e60997ca97407288952668",
+  "replies.csv": "f6414ffe3372890c7189402ce552fe1cc0ce73f81027ef9c299f93cc444efb89"
+ },
+ "rule": "cheapest model within one dev template of the best (SPEC Section 7)"
+}

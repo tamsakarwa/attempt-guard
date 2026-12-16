@@ -1,0 +1,5 @@
+# Same seed + these versions = the same data (python 3.14.7)
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+psutil==7.2.2   # run_eval.py: parallel processes only if memory allows
