@@ -11,7 +11,7 @@
 ## 1. Where it fits
 
 ```mermaid
-flowchart LR
+flowchart TD
     S[Razorpay's scheduler: debit is due] --> Q{Is this bank paused?}
     Q -->|no, or no answer in time| P[Send as today]
     Q -->|yes| W[Wait, but never past the hold limit]

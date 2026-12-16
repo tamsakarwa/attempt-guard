@@ -13,7 +13,7 @@ UPI AutoPay lets a customer approve automatic payments, such as a subscription. 
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     D[Debit is due] --> Q{Bank healthy?}
     Q -->|yes| S[Send]
     Q -->|no| W[Wait, but only while all remaining attempts still fit]
