@@ -6,7 +6,7 @@ When payments to a bank fail, someone in operations has to find out whose fault 
 
 *Screenshot of the running service. The outage, the debits and the reply are made up; SBI did not write this.*
 
-**Demo video (3 min):** https://youtu.be/ygCpXMyl8GY
+**Demo video (3 min):** https://youtu.be/ygCpXMyl8GY. There is no hosted demo: the agent runs on Claude through a local login, so the video shows a full run.
 
 **Tamsa Karwa** · [tamsakarwa@gmail.com](mailto:tamsakarwa@gmail.com)
 
@@ -113,7 +113,7 @@ Tested on Windows with Python 3.14. There is nothing to install for the demo. Th
 python -m guard.gateway --demo
 ```
 
-Open http://127.0.0.1:8400, press **SBI goes down**, and answer the agent as the bank. Try to fool it.
+Once the command above is running, open `http://127.0.0.1:8400` on the same computer, press **SBI goes down**, and answer the agent as the bank. Try to fool it.
 
 ```powershell
 python -m unittest test_agent test_guard
