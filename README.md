@@ -6,6 +6,8 @@ When payments to a bank fail, someone in operations has to find out whose fault 
 
 *Screenshot of the running service. The outage, the debits and the reply are made up; SBI did not write this.*
 
+**Demo video (3 min):** https://youtu.be/ygCpXMyl8GY
+
 **Tamsa Karwa** · [tamsakarwa@gmail.com](mailto:tamsakarwa@gmail.com)
 
 ## One real run
